@@ -1169,6 +1169,13 @@ partners
 .mil-infinite-show {
     & .swiper-wrapper {
         transition-timing-function: linear;
+        align-items: center;
+    }
+
+    & .swiper-slide {
+        display: flex;
+        align-items: center;
+        justify-content: center;
     }
 }
 
@@ -1177,6 +1184,7 @@ partners
 
     & img {
         width: 100%;
+        display: block;
     }
 }
 
@@ -1636,7 +1644,8 @@ revievs
             }
 
             &.mil-slide-4 {
-                background-image: url(../img/faces/customers/4.jpg);
+                background-image: url("../img/faces/customers/abdullah-al-musaddiq.jpg");
+                background-position: center 20% !important;
             }
 
             &.mil-slide-5 {

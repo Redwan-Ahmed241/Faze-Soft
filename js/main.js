@@ -461,7 +461,8 @@ $(function () {
         var menu = [
             '<div class="mil-custom-dot mil-slide-1"></div>',
             '<div class="mil-custom-dot mil-slide-2"></div>',
-            '<div class="mil-custom-dot mil-slide-3"></div>'
+            '<div class="mil-custom-dot mil-slide-3"></div>',
+            '<div class="mil-custom-dot mil-slide-4"></div>'
         ];
 
         var AUTOPLAY_DELAY = 3900; // Optimal ~4s reading time (3800-4000ms)
@@ -498,7 +499,7 @@ $(function () {
 
             reviewsAutoplayTimer = setTimeout(function () {
                 if (!mySwiper || mySwiper.destroyed || isHovered) return;
-                var total = mySwiper.slides ? mySwiper.slides.length : 3;
+                var total = mySwiper.slides ? mySwiper.slides.length : menu.length;
                 if (total <= 1) return;
                 var nextIndex = (mySwiper.activeIndex + 1) % total;
                 mySwiper.slideTo(nextIndex, TRANSITION_SPEED);
@@ -515,7 +516,7 @@ $(function () {
             e.preventDefault();
             if (!mySwiper || mySwiper.destroyed) return;
             clearAutoplayTimer();
-            var total = mySwiper.slides ? mySwiper.slides.length : 3;
+            var total = mySwiper.slides ? mySwiper.slides.length : menu.length;
             var nextIndex = (mySwiper.activeIndex + 1) % total;
             mySwiper.slideTo(nextIndex, TRANSITION_SPEED);
             scheduleNextSlide();
@@ -525,7 +526,7 @@ $(function () {
             e.preventDefault();
             if (!mySwiper || mySwiper.destroyed) return;
             clearAutoplayTimer();
-            var total = mySwiper.slides ? mySwiper.slides.length : 3;
+            var total = mySwiper.slides ? mySwiper.slides.length : menu.length;
             var prevIndex = (mySwiper.activeIndex - 1 + total) % total;
             mySwiper.slideTo(prevIndex, TRANSITION_SPEED);
             scheduleNextSlide();

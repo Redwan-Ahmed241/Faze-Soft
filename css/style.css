@@ -2621,6 +2621,21 @@ partners
 .mil-infinite-show .swiper-wrapper {
   -webkit-transition-timing-function: linear;
   transition-timing-function: linear;
+  -webkit-box-align: center;
+  -ms-flex-align: center;
+  align-items: center;
+}
+
+.mil-infinite-show .swiper-slide {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-align: center;
+  -ms-flex-align: center;
+  align-items: center;
+  -webkit-box-pack: center;
+  -ms-flex-pack: center;
+  justify-content: center;
 }
 
 .mil-partner-frame {
@@ -2629,6 +2644,7 @@ partners
 
 .mil-partner-frame img {
   width: 100%;
+  display: block;
 }
 
 /* -------------------------------------------
@@ -3150,7 +3166,8 @@ revievs
 }
 
 .mil-revi-pagination .swiper-pagination-bullet .mil-custom-dot.mil-slide-4 {
-  background-image: url(../img/faces/customers/4.jpg);
+  background-image: url("../img/faces/customers/abdullah-al-musaddiq.jpg");
+  background-position: center 20% !important;
 }
 
 .mil-revi-pagination .swiper-pagination-bullet .mil-custom-dot.mil-slide-5 {
