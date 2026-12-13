@@ -562,22 +562,83 @@ $(function () {
     infinite slider
 
     ***************************/
-    var swiper = new Swiper('.mil-infinite-show', {
-        slidesPerView: 2,
-        spaceBetween: 30,
-        speed: 5000,
-        autoplay: true,
-        autoplay: {
-            delay: 0,
-        },
-        loop: true,
-        freeMode: true,
-        breakpoints: {
-            992: {
-                slidesPerView: 4,
+    var infiniteResumeTimer = null;
+    function initInfiniteSlider() {
+        if (infiniteResumeTimer) {
+            clearTimeout(infiniteResumeTimer);
+            infiniteResumeTimer = null;
+        }
+
+        var $infinite = $('.mil-infinite-show');
+        if (!$infinite.length) return;
+
+        var PAUSE_AFTER_CLICK_MS = 3000; // Pause 3s on click/interaction, then resume smoothly
+        var infiniteSwiper = new Swiper('.mil-infinite-show', {
+            slidesPerView: 2,
+            spaceBetween: 30,
+            speed: 5000,
+            autoplay: {
+                delay: 0,
+                disableOnInteraction: false,
             },
-        },
-    });
+            loop: true,
+            freeMode: true,
+            breakpoints: {
+                992: {
+                    slidesPerView: 4,
+                },
+            },
+        });
+
+        function pauseThenResume() {
+            if (!infiniteSwiper || infiniteSwiper.destroyed) return;
+            if (infiniteResumeTimer) {
+                clearTimeout(infiniteResumeTimer);
+                infiniteResumeTimer = null;
+            }
+            if (infiniteSwiper.autoplay && infiniteSwiper.autoplay.running) {
+                infiniteSwiper.autoplay.stop();
+            }
+            // Freeze right at the current visual position and unlock Swiper's animating flag
+            var currentTranslate = infiniteSwiper.getTranslate();
+            infiniteSwiper.setTransition(0);
+            infiniteSwiper.setTranslate(currentTranslate);
+            infiniteSwiper.updateProgress(currentTranslate);
+            infiniteSwiper.updateActiveIndex();
+            infiniteSwiper.animating = false;
+            if (infiniteSwiper.autoplay) {
+                infiniteSwiper.autoplay.paused = false;
+            }
+
+            infiniteResumeTimer = setTimeout(function () {
+                infiniteResumeTimer = null;
+                if (!infiniteSwiper || infiniteSwiper.destroyed) return;
+                infiniteSwiper.animating = false;
+                if (infiniteSwiper.autoplay) {
+                    infiniteSwiper.autoplay.paused = false;
+                }
+                // Force reflow so switching from 0ms to 5000ms always fires a real CSS transition
+                if (infiniteSwiper.$wrapperEl && infiniteSwiper.$wrapperEl[0]) {
+                    void infiniteSwiper.$wrapperEl[0].offsetWidth;
+                }
+                if (infiniteSwiper.autoplay) {
+                    infiniteSwiper.autoplay.start();
+                }
+            }, PAUSE_AFTER_CLICK_MS);
+        }
+
+        $infinite
+            .off('click.infinite')
+            .on('click.infinite', function () {
+                pauseThenResume();
+            });
+
+        infiniteSwiper.on('touchEnd', function () {
+            pauseThenResume();
+        });
+    }
+
+    initInfiniteSlider();
 
     /***************************
 
@@ -991,22 +1052,7 @@ $(function () {
         infinite slider
 
         ***************************/
-        var swiper = new Swiper('.mil-infinite-show', {
-            slidesPerView: 2,
-            spaceBetween: 30,
-            speed: 5000,
-            autoplay: true,
-            autoplay: {
-                delay: 0,
-            },
-            loop: true,
-            freeMode: true,
-            breakpoints: {
-                992: {
-                    slidesPerView: 4,
-                },
-            },
-        });
+        initInfiniteSlider();
 
         /***************************
 
