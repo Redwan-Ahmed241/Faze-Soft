@@ -449,14 +449,15 @@ $(function () {
 
     var reviewsAutoplayTimer = null;
     function initReviewsSlider() {
-        var $slider = $('.mil-reviews-slider');
-        if (!$slider.length) return;
-
-        // Clean up any existing running timer
+        // Always clear any pending tick first, so a timer from a previous page
+        // (e.g. after a Swup transition) never fires against a detached slider.
         if (reviewsAutoplayTimer) {
             clearTimeout(reviewsAutoplayTimer);
             reviewsAutoplayTimer = null;
         }
+
+        var $slider = $('.mil-reviews-slider');
+        if (!$slider.length) return;
 
         var menu = [
             '<div class="mil-custom-dot mil-slide-1"></div>',
