@@ -45,16 +45,17 @@
       "source": "/hiring",
       "destination": "/careers",
       "permanent": true
+    },
+    {
+      "source": "/portal",
+      "destination": "/client-portal",
+      "permanent": true
     }
   ],
   "rewrites": [
     {
       "source": "/",
       "destination": "/home-1"
-    },
-    {
-      "source": "/portal",
-      "destination": "/client-portal"
     },
     {
       "source": "/ems",
