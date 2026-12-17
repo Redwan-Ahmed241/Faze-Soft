@@ -4,9 +4,19 @@
     if (!placeholder) return;
 
     // Synchronous XHR so nav is in the DOM before jQuery / main.js init
+    // Use clean URL '/nav' in production (avoids 308 redirect from nav.html on Vercel),
+    // falling back to 'nav.html' for local static servers without cleanUrls.
+    var isLocal = location.hostname === 'localhost' || location.hostname === '127.0.0.1' || location.protocol === 'file:';
+    var primaryUrl = isLocal ? 'nav.html' : '/nav';
     var xhr = new XMLHttpRequest();
-    xhr.open('GET', 'nav.html', false);
+    xhr.open('GET', primaryUrl, false);
     xhr.send();
+
+    if (xhr.status !== 200 && primaryUrl !== 'nav.html') {
+        xhr = new XMLHttpRequest();
+        xhr.open('GET', 'nav.html', false);
+        xhr.send();
+    }
 
     if (xhr.status === 200) {
         placeholder.insertAdjacentHTML('afterend', xhr.responseText);
