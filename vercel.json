@@ -50,6 +50,16 @@
       "source": "/portal",
       "destination": "/client-portal",
       "permanent": true
+    },
+    {
+      "source": "/ems/",
+      "destination": "/ems",
+      "permanent": false
+    },
+    {
+      "source": "/ems/:path+/",
+      "destination": "/ems/:path+",
+      "permanent": false
     }
   ],
   "rewrites": [
