@@ -4,6 +4,15 @@
 <head>
 
     <meta charset="UTF-8">
+    <!-- intro animation: once per visit, and again on a refresh -->
+    <script>
+        (function () {
+            var nav = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
+            var seen = /(^|; )fs_intro=1/.test(document.cookie);
+            if (seen && !(nav && nav.type === 'reload')) document.documentElement.className += ' mil-seen mil-wait';
+            document.cookie = 'fs_intro=1; path=/; SameSite=Lax' + (location.protocol === 'https:' ? '; Secure' : '');
+        })();
+    </script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="FazeSoft Cookie Policy: Understand how our website uses browser caching, local session storage, and essential technologies to provide fast, secure browsing without intrusive ad tracking.">
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
@@ -30,7 +39,7 @@
     <!-- fancybox css -->
     <link rel="stylesheet" href="css/plugins/fancybox.min.css">
     <!-- fazesoft scss -->
-    <link rel="stylesheet" href="css/style.css?v=20261225c">
+    <link rel="stylesheet" href="css/style.css?v=20261225d">
     <!-- page name -->
     <title>Cookie Policy | FazeSoft</title>
     <link rel="canonical" href="https://www.fazesoft.com/cookie-policy">
@@ -140,9 +149,9 @@
             <!-- frame clone -->
             <div class="mil-frame-top">
                 <a href="/" class="mil-logo">FS.</a>
-                <div class="mil-menu-btn">
+                <button type="button" class="mil-menu-btn" aria-label="Menu" aria-expanded="false">
                     <span></span>
-                </div>
+                </button>
             </div>
             <!-- frame clone end -->
             <div class="container">
@@ -285,9 +294,9 @@
         <div class="mil-frame">
             <div class="mil-frame-top">
                 <a href="/" class="mil-logo">FS.</a>
-                <div class="mil-menu-btn">
+                <button type="button" class="mil-menu-btn" aria-label="Menu" aria-expanded="false">
                     <span></span>
-                </div>
+                </button>
             </div>
             <div class="mil-frame-bottom">
                 <div class="mil-current-page"></div>
@@ -372,6 +381,7 @@
                                     <p class="mil-up mil-dark-soft mil-mb-20">We employ web storage and caching exclusively for operational, performance, and functional purposes:</p>
                                     <ul class="mil-up mil-mb-30" style="padding-left: 20px; line-height: 1.8; color: rgba(0,0,0,0.7);">
                                         <li><strong>Smooth Page Transitions:</strong> Managing Single-Page Application (SPA) navigation transitions via Swup.js so pages load instantly without jarring white flashes.</li>
+                                        <li><strong>Intro Animation:</strong> A session cookie named <code>fs_intro</code> remembers that you have already seen the opening animation, so it does not play on every page. It holds no personal data and is removed when you close your browser.</li>
                                         <li><strong>Interactive Form States:</strong> Retaining package selections when navigating from our pricing comparison cards to the Client Portal onboarding form.</li>
                                         <li><strong>Anti-Abuse Verification:</strong> Evaluating honeypot validation tokens during form submissions to prevent automated bot spam.</li>
                                         <li><strong>Network Efficiency:</strong> Directing your browser to cache static assets (stylesheets, JavaScript bundles, fonts, WebP graphics) locally so subsequent page views render immediately.</li>
@@ -456,6 +466,12 @@
                                                     <td style="padding: 12px 16px;">FazeSoft (First-Party)</td>
                                                     <td style="padding: 12px 16px;"><span class="mil-accent">Strictly Necessary</span></td>
                                                     <td style="padding: 12px 16px;">Transient form field token verifying human submission to block automated spam bots.</td>
+                                                </tr>
+                                                <tr style="border-bottom: 1px solid rgba(0,0,0,0.05);">
+                                                    <td style="padding: 12px 16px;"><strong>Intro Animation (<code>fs_intro</code>)</strong></td>
+                                                    <td style="padding: 12px 16px;">FazeSoft (First-Party)</td>
+                                                    <td style="padding: 12px 16px;">Functional</td>
+                                                    <td style="padding: 12px 16px;">Remembers that the opening animation was already shown. Session cookie, removed when the browser closes.</td>
                                                 </tr>
                                                 <tr style="border-bottom: 1px solid rgba(0,0,0,0.05);">
                                                     <td style="padding: 12px 16px;"><strong>HTTP Browser Cache</strong></td>
@@ -760,7 +776,7 @@
     <!-- scroll to js -->
     <script src="js/plugins/ScrollTo.min.js"></script>
     <!-- fazesoft js -->
-    <script src="js/main.js?v=20261225c"></script>
+    <script src="js/main.js?v=20261225d"></script>
 
 </body>
 

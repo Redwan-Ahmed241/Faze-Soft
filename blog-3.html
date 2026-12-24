@@ -4,6 +4,15 @@
 <head>
 
     <meta charset="UTF-8">
+    <!-- intro animation: once per visit, and again on a refresh -->
+    <script>
+        (function () {
+            var nav = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
+            var seen = /(^|; )fs_intro=1/.test(document.cookie);
+            if (seen && !(nav && nav.type === 'reload')) document.documentElement.className += ' mil-seen mil-wait';
+            document.cookie = 'fs_intro=1; path=/; SameSite=Lax' + (location.protocol === 'https:' ? '; Secure' : '');
+        })();
+    </script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="How to design resilient microservice architectures without falling into common traps of premature complexity and distributed monoliths.">
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
@@ -30,7 +39,7 @@
     <!-- fancybox css -->
     <link rel="stylesheet" href="css/plugins/fancybox.min.css">
     <!-- fazesoft scss -->
-    <link rel="stylesheet" href="css/style.css?v=20261225c">
+    <link rel="stylesheet" href="css/style.css?v=20261225d">
     <!-- page name -->
     <title>Building Reliable Microservices Without Overengineering | FazeSoft Blog</title>
     <link rel="canonical" href="https://www.fazesoft.com/blog-3">
@@ -154,9 +163,9 @@
             <!-- frame clone -->
             <div class="mil-frame-top">
                 <a href="/" class="mil-logo">FS.</a>
-                <div class="mil-menu-btn">
+                <button type="button" class="mil-menu-btn" aria-label="Menu" aria-expanded="false">
                     <span></span>
-                </div>
+                </button>
             </div>
             <!-- frame clone end -->
             <div class="container">
@@ -301,9 +310,9 @@
         <div class="mil-frame">
             <div class="mil-frame-top">
                 <a href="/" class="mil-logo">FS.</a>
-                <div class="mil-menu-btn">
+                <button type="button" class="mil-menu-btn" aria-label="Menu" aria-expanded="false">
                     <span></span>
-                </div>
+                </button>
             </div>
             <div class="mil-frame-bottom">
                 <div class="mil-current-page"></div>
@@ -486,7 +495,7 @@
 
                                             <nav class="mil-footer-menu mil-mb-60">
                                                 <ul>
-                                                    <li class="mil-up mil-active">
+                                                    <li class="mil-up">
                                                         <a href="/">Home</a>
                                                     </li>
                                                     <!-- Portfolio removed -->
@@ -499,7 +508,7 @@
                                                     <li class="mil-up">
                                                         <a href="contact">Contact</a>
                                                     </li>
-                                                    <li class="mil-up">
+                                                    <li class="mil-up mil-active">
                                                         <a href="blog">Blog</a>
                                                     </li>
                                                 </ul>
@@ -708,7 +717,7 @@
     <!-- scroll to js -->
     <script src="js/plugins/ScrollTo.min.js"></script>
     <!-- fazesoft js -->
-    <script src="js/main.js?v=20261225c"></script>
+    <script src="js/main.js?v=20261225d"></script>
 
 </body>
 

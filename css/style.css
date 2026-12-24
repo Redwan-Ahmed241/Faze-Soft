@@ -4989,6 +4989,12 @@ html.is-animating .mil-menu-frame {
     padding-bottom: 10px;
   }
 
+  /* round icon buttons keep their own size, or they stretch into ovals */
+  .mil-button.mil-icon-button,
+  .mil-button.mil-icon-button-sm {
+    min-height: 0;
+  }
+
   .mil-button span {
     white-space: normal;
     line-height: 1.5;
@@ -5209,14 +5215,13 @@ html {
 .mil-solutions-grid .mil-service-card-sm .mil-button {
   margin-top: auto;
   opacity: 1;
+  -webkit-filter: none;
+  filter: none;
   -webkit-transform: none;
   transform: none;
 }
 
 .mil-solutions-grid .mil-service-card-sm .mil-icon-button-sm {
-  width: 40px;
-  height: 40px !important;
-  min-height: 0;
   flex-shrink: 0;
 }
 
@@ -5231,5 +5236,102 @@ html {
 @media screen and (min-width: 993px) {
   .mil-solutions-grid {
     margin-bottom: 120px !important;
+  }
+}
+
+/* menu toggle is a real button: reset its look, keep a 44px touch target */
+.mil-menu-btn {
+  margin: -12px;
+  padding: 12px;
+  box-sizing: content-box;
+  border: 0;
+  background: none;
+  color: inherit;
+}
+
+.mil-menu-btn:focus-visible {
+  outline: solid 2px rgb(255, 152, 0);
+  outline-offset: -4px;
+}
+
+/* closed menu links must not take keyboard focus */
+.mil-menu-frame {
+  visibility: hidden;
+}
+
+.mil-menu-frame.mil-active {
+  visibility: visible;
+  /* visible at once, so focus can move in; only the fade is animated */
+  -webkit-transition: opacity 0.4s cubic-bezier(0, 0, 0.3642, 1), visibility 0s;
+  transition: opacity 0.4s cubic-bezier(0, 0, 0.3642, 1), visibility 0s;
+}
+
+.mil-menu-frame .mil-menu-btn {
+  -webkit-transition: none;
+  transition: none;
+}
+
+/* menu link colours must not turn the orange button label white */
+.mil-main-menu ul li a.mil-button.mil-nav-cta,
+.mil-main-menu ul li a.mil-button.mil-nav-cta:hover {
+  color: rgb(0, 0, 0);
+}
+
+/* blog articles: links, lists and example prompts */
+.mil-article p a,
+.mil-article-list a {
+  color: rgb(0, 0, 0);
+  text-decoration: underline;
+  text-decoration-color: rgb(255, 152, 0);
+  text-underline-offset: 4px;
+}
+
+.mil-article-list {
+  padding-left: 20px;
+}
+
+.mil-article-list li {
+  margin-bottom: 14px;
+  padding-left: 6px;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+
+.mil-article-list li::marker {
+  color: rgb(0, 0, 0);
+  font-weight: 500;
+}
+
+.mil-article-list strong {
+  color: rgb(0, 0, 0);
+  font-weight: 500;
+}
+
+.mil-prompt {
+  padding: 30px;
+  background-color: rgb(240, 240, 240);
+}
+
+.mil-prompt span {
+  display: block;
+  margin-bottom: 10px;
+  font-size: 14px;
+  font-weight: 500;
+  color: rgb(0, 0, 0);
+}
+
+/* intro already seen this visit: no preloader, content waits for its reveal */
+.mil-seen .mil-preloader {
+  display: none;
+}
+
+.mil-wait .mil-up {
+  opacity: 0;
+  animation: mil-wait-failsafe 0.01s linear 3s forwards;
+}
+
+@keyframes mil-wait-failsafe {
+  to {
+    opacity: 1;
   }
 }
