@@ -4,6 +4,15 @@
 <head>
 
     <meta charset="UTF-8">
+    <!-- intro animation: once per visit, and again on a refresh -->
+    <script>
+        (function () {
+            var nav = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
+            var seen = /(^|; )fs_intro=1/.test(document.cookie);
+            if (seen && !(nav && nav.type === 'reload')) document.documentElement.className += ' mil-seen mil-wait';
+            document.cookie = 'fs_intro=1; path=/; SameSite=Lax' + (location.protocol === 'https:' ? '; Secure' : '');
+        })();
+    </script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Technical articles, architectural breakdowns, AI governance, cloud performance, and product engineering insights from FazeSoft.">
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
@@ -30,7 +39,7 @@
     <!-- fancybox css -->
     <link rel="stylesheet" href="css/plugins/fancybox.min.css">
     <!-- fazesoft scss -->
-    <link rel="stylesheet" href="css/style.css?v=20261225c">
+    <link rel="stylesheet" href="css/style.css?v=20261225d">
     <!-- page name -->
     <title>Engineering Blog & Technical Insights | FazeSoft</title>
     <link rel="canonical" href="https://www.fazesoft.com/blog">
@@ -130,9 +139,9 @@
             <!-- frame clone -->
             <div class="mil-frame-top">
                 <a href="/" class="mil-logo">FS.</a>
-                <div class="mil-menu-btn">
+                <button type="button" class="mil-menu-btn" aria-label="Menu" aria-expanded="false">
                     <span></span>
-                </div>
+                </button>
             </div>
             <!-- frame clone end -->
             <div class="container">
@@ -277,9 +286,9 @@
         <div class="mil-frame">
             <div class="mil-frame-top">
                 <a href="/" class="mil-logo">FS.</a>
-                <div class="mil-menu-btn">
+                <button type="button" class="mil-menu-btn" aria-label="Menu" aria-expanded="false">
                     <span></span>
-                </div>
+                </button>
             </div>
             <div class="mil-frame-bottom">
                 <div class="mil-current-page"></div>
@@ -328,46 +337,64 @@
                         </div>
                         <div class="row">
                             <div class="col-lg-6">
-
-                                <a href="blog-1" class="mil-blog-card mil-mb-60">
-
+                                <a href="claude-opus-5-6-guide" class="mil-blog-card mil-mb-60">
                                     <div class="mil-post-descr">
                                         <div class="mil-labels mil-up mil-mb-30">
                                             <div class="mil-label mil-upper mil-accent">AI</div>
-                                            <div class="mil-label mil-upper">March 18, 2026</div>
+                                            <div class="mil-label mil-upper">December 25, 2026</div>
                                         </div>
-                                        <h4 class="mil-up mil-mb-30">Practical AI Governance for Enterprise Teams
-                                        </h4>
-                                        <p class="mil-post-text mil-up mil-mb-30">AI adoption is accelerating across
-                                            product and operations teams, but many organizations still deploy models
-                                            without clear ownership and review controls. That gap introduces avoidable
-                                            risk in compliance, security, and customer trust.</p>
+                                        <h4 class="mil-up mil-mb-30">How to Get Better Work from Claude Opus 5.6</h4>
+                                        <p class="mil-post-text mil-up mil-mb-30">Write the task clearly, pick the right effort level, and check the numbers. What Anthropic's own guide says, turned into steps you can use today.</p>
                                         <div class="mil-link mil-dark mil-arrow-place mil-up">
                                             <span>Read more</span>
                                         </div>
                                     </div>
                                 </a>
-
                             </div>
                             <div class="col-lg-6">
-
-                                <a href="blog-2" class="mil-blog-card mil-mb-60">
+                                <a href="gpt-6-3-astra-guide" class="mil-blog-card mil-mb-60">
                                     <div class="mil-post-descr">
                                         <div class="mil-labels mil-up mil-mb-30">
-                                            <div class="mil-label mil-upper mil-accent">MACHINE LEARNING</div>
-                                            <div class="mil-label mil-upper">February 27, 2026</div>
+                                            <div class="mil-label mil-upper mil-accent">AI</div>
+                                            <div class="mil-label mil-upper">December 25, 2026</div>
                                         </div>
-                                        <h4 class="mil-up mil-mb-30">What Makes an ML Model Production-Ready
-                                        </h4>
-                                        <p class="mil-post-text mil-up mil-mb-30">High model accuracy in a notebook does
-                                            not guarantee business value in production. Real systems must handle noisy
-                                            inputs, feature drift, and changing user behavior.</p>
+                                        <h4 class="mil-up mil-mb-30">How to Use GPT-6.3 Astra Productively</h4>
+                                        <p class="mil-post-text mil-up mil-mb-30">Who can use it, what it does well, and how to brief it for long tasks, video and code without trusting it blindly.</p>
                                         <div class="mil-link mil-dark mil-arrow-place mil-up">
                                             <span>Read more</span>
                                         </div>
                                     </div>
                                 </a>
-
+                            </div>
+                            <div class="col-lg-6">
+                                <a href="device-app-security-checklist" class="mil-blog-card mil-mb-60">
+                                    <div class="mil-post-descr">
+                                        <div class="mil-labels mil-up mil-mb-30">
+                                            <div class="mil-label mil-upper mil-accent">CYBERSECURITY</div>
+                                            <div class="mil-label mil-upper">December 25, 2026</div>
+                                        </div>
+                                        <h4 class="mil-up mil-mb-30">How to Keep Your Phone, Laptop and Apps Secure</h4>
+                                        <p class="mil-post-text mil-up mil-mb-30">A plain checklist for phones, laptops, accounts and business apps, plus what to do in the first hour if something goes wrong.</p>
+                                        <div class="mil-link mil-dark mil-arrow-place mil-up">
+                                            <span>Read more</span>
+                                        </div>
+                                    </div>
+                                </a>
+                            </div>
+                            <div class="col-lg-6">
+                                <a href="bangladesh-cyber-alerts-december-2026" class="mil-blog-card mil-mb-60">
+                                    <div class="mil-post-descr">
+                                        <div class="mil-labels mil-up mil-mb-30">
+                                            <div class="mil-label mil-upper mil-accent">SECURITY NEWS</div>
+                                            <div class="mil-label mil-upper">December 25, 2026</div>
+                                        </div>
+                                        <h4 class="mil-up mil-mb-30">Bangladesh Cyber Alerts, December 2026: What to Do</h4>
+                                        <p class="mil-post-text mil-up mil-mb-30">The national cyber response team warned about a Microsoft 365 campaign and fake government documents. What is known, and what to check in your office.</p>
+                                        <div class="mil-link mil-dark mil-arrow-place mil-up">
+                                            <span>Read more</span>
+                                        </div>
+                                    </div>
+                                </a>
                             </div>
                         </div>
                     </div>
@@ -377,66 +404,84 @@
                 <!-- blog -->
                 <section>
                     <div class="container mil-p-120-120">
-                        <div class="row align-items-center mil-mb-30">
-                            <div class="col-lg-4 mil-mb-30">
-                                <h3 class="mil-up">Categories:</h3>
-                            </div>
-                            <div class="col-lg-8 mil-mb-30">
-                                <div class="mil-adaptive-right mil-up">
-
-                                    <ul class="mil-category-list">
-                                        <li><a href="blog-1">Design</a></li>
-                                        <li><a href="blog-2">Art</a></li>
-                                        <li><a href="blog-3">Code</a></li>
-                                        <li><a href="blog-4">Technology</a></li>
-                                        <li><a href="blog-1" class="mil-active">All categories</a></li>
-                                    </ul>
-                                </div>
-                            </div>
-                        </div>
+                        <h3 class="mil-up mil-mb-60">More articles:</h3>
                         <div class="row">
                             <div class="col-lg-12">
-
-                                <a href="blog-3" class="mil-blog-card mil-blog-card-hori mil-more mil-mb-60">
+                                <a href="blog-10" class="mil-blog-card mil-blog-card-hori mil-more mil-mb-60">
                                     <div class="mil-post-descr">
                                         <div class="mil-labels mil-up mil-mb-30">
-                                            <div class="mil-label mil-upper mil-accent">SOFTWARE ENGINEERING</div>
-                                            <div class="mil-label mil-upper">January 30, 2026</div>
+                                            <div class="mil-label mil-upper mil-accent">PLATFORM ENGINEERING</div>
+                                            <div class="mil-label mil-upper">April 20, 2026</div>
                                         </div>
-                                        <h4 class="mil-up mil-mb-30">Building Reliable Microservices Without
-                                            Overengineering</h4>
-                                        <p class="mil-post-text mil-up mil-mb-30">Microservices can improve team
-                                            autonomy, but complexity rises quickly when boundaries are unclear. Many
-                                            failures are caused by premature decomposition.</p>
+                                        <h4 class="mil-up mil-mb-30">Why Platform Engineering Improves Developer Productivity</h4>
+                                        <p class="mil-post-text mil-up mil-mb-30">How internal developer platforms (IDPs) reduce cognitive load and accelerate deployment cycles across engineering organizations.</p>
                                         <div class="mil-link mil-dark mil-arrow-place mil-up">
                                             <span>Read more</span>
                                         </div>
                                     </div>
                                 </a>
-
                             </div>
                             <div class="col-lg-12">
-
+                                <a href="blog-7" class="mil-blog-card mil-blog-card-hori mil-more mil-mb-60">
+                                    <div class="mil-post-descr">
+                                        <div class="mil-labels mil-up mil-mb-30">
+                                            <div class="mil-label mil-upper mil-accent">DEVOPS</div>
+                                            <div class="mil-label mil-upper">April 12, 2026</div>
+                                        </div>
+                                        <h4 class="mil-up mil-mb-30">Secure Software Delivery in the CI/CD Era</h4>
+                                        <p class="mil-post-text mil-up mil-mb-30">Best practices for automated security scanning, container image verification, and secret management in CI/CD pipelines.</p>
+                                        <div class="mil-link mil-dark mil-arrow-place mil-up">
+                                            <span>Read more</span>
+                                        </div>
+                                    </div>
+                                </a>
+                            </div>
+                            <div class="col-lg-12">
                                 <a href="blog-4" class="mil-blog-card mil-blog-card-hori mil-more mil-mb-60">
                                     <div class="mil-post-descr">
                                         <div class="mil-labels mil-up mil-mb-30">
                                             <div class="mil-label mil-upper mil-accent">WEB DEVELOPMENT</div>
                                             <div class="mil-label mil-upper">April 6, 2026</div>
                                         </div>
-                                        <h4 class="mil-up mil-mb-30">Modern Frontend Performance Beyond Lighthouse
-                                            Scores</h4>
-                                        <p class="mil-post-text mil-up mil-mb-30">Many teams optimize for synthetic
-                                            benchmarks but miss the bottlenecks users feel in daily interactions. Real
-                                            performance strategy starts with field data, not only lab scores.</p>
+                                        <h4 class="mil-up mil-mb-30">Modern Frontend Performance Beyond Lighthouse Scores</h4>
+                                        <p class="mil-post-text mil-up mil-mb-30">Real-world web performance metrics that directly impact conversion, user engagement, and core web vitals.</p>
                                         <div class="mil-link mil-dark mil-arrow-place mil-up">
                                             <span>Read more</span>
                                         </div>
                                     </div>
                                 </a>
-
                             </div>
                             <div class="col-lg-12">
-
+                                <a href="blog-9" class="mil-blog-card mil-blog-card-hori mil-more mil-mb-60">
+                                    <div class="mil-post-descr">
+                                        <div class="mil-labels mil-up mil-mb-30">
+                                            <div class="mil-label mil-upper mil-accent">DATA ENGINEERING</div>
+                                            <div class="mil-label mil-upper">March 26, 2026</div>
+                                        </div>
+                                        <h4 class="mil-up mil-mb-30">Data Platforms That Enable Real-Time Decisions</h4>
+                                        <p class="mil-post-text mil-up mil-mb-30">Architecting modern streaming and batch data pipelines that deliver sub-second query latency and verified analytics to data teams.</p>
+                                        <div class="mil-link mil-dark mil-arrow-place mil-up">
+                                            <span>Read more</span>
+                                        </div>
+                                    </div>
+                                </a>
+                            </div>
+                            <div class="col-lg-12">
+                                <a href="blog-1" class="mil-blog-card mil-blog-card-hori mil-more mil-mb-60">
+                                    <div class="mil-post-descr">
+                                        <div class="mil-labels mil-up mil-mb-30">
+                                            <div class="mil-label mil-upper mil-accent">AI</div>
+                                            <div class="mil-label mil-upper">March 18, 2026</div>
+                                        </div>
+                                        <h4 class="mil-up mil-mb-30">Practical AI Governance for Enterprise Teams</h4>
+                                        <p class="mil-post-text mil-up mil-mb-30">A pragmatic framework for enterprise engineering teams to deploy generative AI safely, with auditability, compliance, and cost control.</p>
+                                        <div class="mil-link mil-dark mil-arrow-place mil-up">
+                                            <span>Read more</span>
+                                        </div>
+                                    </div>
+                                </a>
+                            </div>
+                            <div class="col-lg-12">
                                 <a href="blog-5" class="mil-blog-card mil-blog-card-hori mil-more mil-mb-60">
                                     <div class="mil-post-descr">
                                         <div class="mil-labels mil-up mil-mb-30">
@@ -444,44 +489,72 @@
                                             <div class="mil-label mil-upper">March 4, 2026</div>
                                         </div>
                                         <h4 class="mil-up mil-mb-30">Zero Trust as a Product Engineering Strategy</h4>
-                                        <p class="mil-post-text mil-up mil-mb-30">Security programs are strongest when
-                                            zero trust principles are built directly into product architecture.
-                                            Perimeter assumptions do not hold in modern distributed environments.</p>
+                                        <p class="mil-post-text mil-up mil-mb-30">Integrating Zero Trust security principles directly into product development pipelines, authentication, and API designs.</p>
                                         <div class="mil-link mil-dark mil-arrow-place mil-up">
                                             <span>Read more</span>
                                         </div>
                                     </div>
                                 </a>
-
                             </div>
                             <div class="col-lg-12">
-
+                                <a href="blog-2" class="mil-blog-card mil-blog-card-hori mil-more mil-mb-60">
+                                    <div class="mil-post-descr">
+                                        <div class="mil-labels mil-up mil-mb-30">
+                                            <div class="mil-label mil-upper mil-accent">MACHINE LEARNING</div>
+                                            <div class="mil-label mil-upper">February 27, 2026</div>
+                                        </div>
+                                        <h4 class="mil-up mil-mb-30">What Makes an ML Model Production-Ready</h4>
+                                        <p class="mil-post-text mil-up mil-mb-30">Key criteria for moving machine learning models from Jupyter notebooks to resilient, monitored production microservices.</p>
+                                        <div class="mil-link mil-dark mil-arrow-place mil-up">
+                                            <span>Read more</span>
+                                        </div>
+                                    </div>
+                                </a>
+                            </div>
+                            <div class="col-lg-12">
                                 <a href="blog-6" class="mil-blog-card mil-blog-card-hori mil-more mil-mb-60">
                                     <div class="mil-post-descr">
                                         <div class="mil-labels mil-up mil-mb-30">
                                             <div class="mil-label mil-upper mil-accent">CLOUD COMPUTING</div>
                                             <div class="mil-label mil-upper">February 14, 2026</div>
                                         </div>
-                                        <h4 class="mil-up mil-mb-30">Cloud Cost Optimization That Engineers Actually Use
-                                        </h4>
-                                        <p class="mil-post-text mil-up mil-mb-30">Cloud bills usually grow because
-                                            ownership is unclear, not because teams lack tools. Cost efficiency improves
-                                            when engineering decisions are connected to financial impact.</p>
+                                        <h4 class="mil-up mil-mb-30">Cloud Cost Optimization That Engineers Actually Use</h4>
+                                        <p class="mil-post-text mil-up mil-mb-30">Actionable strategies to reduce AWS and Azure cloud infrastructure spend without degrading performance or developer velocity.</p>
                                         <div class="mil-link mil-dark mil-arrow-place mil-up">
                                             <span>Read more</span>
                                         </div>
                                     </div>
                                 </a>
-
                             </div>
                             <div class="col-lg-12">
-                                <div class="mil-pagination">
-                                    <a href="blog" class="mil-pagination-btn mil-active">1</a>
-                                    <a href="blog" class="mil-pagination-btn">2</a>
-                                    <a href="blog" class="mil-pagination-btn">3</a>
-                                    <a href="blog" class="mil-pagination-btn">4</a>
-                                    <a href="blog" class="mil-pagination-btn">5</a>
-                                </div>
+                                <a href="blog-3" class="mil-blog-card mil-blog-card-hori mil-more mil-mb-60">
+                                    <div class="mil-post-descr">
+                                        <div class="mil-labels mil-up mil-mb-30">
+                                            <div class="mil-label mil-upper mil-accent">SOFTWARE ENGINEERING</div>
+                                            <div class="mil-label mil-upper">January 30, 2026</div>
+                                        </div>
+                                        <h4 class="mil-up mil-mb-30">Building Reliable Microservices Without Overengineering</h4>
+                                        <p class="mil-post-text mil-up mil-mb-30">How to design resilient microservice architectures without falling into common traps of premature complexity and distributed monoliths.</p>
+                                        <div class="mil-link mil-dark mil-arrow-place mil-up">
+                                            <span>Read more</span>
+                                        </div>
+                                    </div>
+                                </a>
+                            </div>
+                            <div class="col-lg-12">
+                                <a href="blog-8" class="mil-blog-card mil-blog-card-hori mil-more mil-mb-60">
+                                    <div class="mil-post-descr">
+                                        <div class="mil-labels mil-up mil-mb-30">
+                                            <div class="mil-label mil-upper mil-accent">BACKEND ENGINEERING</div>
+                                            <div class="mil-label mil-upper">January 22, 2026</div>
+                                        </div>
+                                        <h4 class="mil-up mil-mb-30">API Design Principles for Long-Term Product Scale</h4>
+                                        <p class="mil-post-text mil-up mil-mb-30">Designing clean, versioned, maintainable REST and GraphQL APIs that evolve gracefully over years of production growth.</p>
+                                        <div class="mil-link mil-dark mil-arrow-place mil-up">
+                                            <span>Read more</span>
+                                        </div>
+                                    </div>
+                                </a>
                             </div>
                         </div>
                     </div>
@@ -543,7 +616,7 @@
 
                                             <nav class="mil-footer-menu mil-mb-60">
                                                 <ul>
-                                                    <li class="mil-up mil-active">
+                                                    <li class="mil-up">
                                                         <a href="/">Home</a>
                                                     </li>
                                                     <!-- Portfolio removed -->
@@ -556,7 +629,7 @@
                                                     <li class="mil-up">
                                                         <a href="contact">Contact</a>
                                                     </li>
-                                                    <li class="mil-up">
+                                                    <li class="mil-up mil-active">
                                                         <a href="blog">Blog</a>
                                                     </li>
                                                 </ul>
@@ -765,7 +838,7 @@
     <!-- scroll to js -->
     <script src="js/plugins/ScrollTo.min.js"></script>
     <!-- fazesoft js -->
-    <script src="js/main.js?v=20261225c"></script>
+    <script src="js/main.js?v=20261225d"></script>
 
 </body>
 

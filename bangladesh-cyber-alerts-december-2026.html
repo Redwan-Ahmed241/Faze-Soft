@@ -1,0 +1,707 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <!-- intro animation: once per visit, and again on a refresh -->
+    <script>
+        (function () {
+            var nav = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
+            var seen = /(^|; )fs_intro=1/.test(document.cookie);
+            if (seen && !(nav && nav.type === 'reload')) document.documentElement.className += ' mil-seen mil-wait';
+            document.cookie = 'fs_intro=1; path=/; SameSite=Lax' + (location.protocol === 'https:' ? '; Secure' : '');
+        })();
+    </script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Two December 2026 warnings from Bangladesh's cyber response team: a Microsoft 365 campaign and fake government documents. What happened and how to respond.">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+
+    <!-- favicon & app icons -->
+    <link rel="shortcut icon" href="favicon.ico" type="image/x-icon">
+    <link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="48x48" href="img/favicon-48x48.png">
+    <link rel="icon" type="image/png" sizes="96x96" href="img/favicon-96x96.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="img/favicon-192x192.png">
+    <link rel="icon" type="image/png" sizes="512x512" href="img/favicon-512x512.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="img/apple-touch-icon.png">
+    <link rel="manifest" href="site.webmanifest">
+
+    <!-- bootstrap grid css -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@100..700&display=swap">
+    <link rel="stylesheet" href="css/plugins/bootstrap-grid.css">
+    <!-- font awesome css -->
+    <link rel="stylesheet" href="css/plugins/font-awesome.min.css">
+    <!-- swiper css -->
+    <link rel="stylesheet" href="css/plugins/swiper.min.css">
+    <!-- fancybox css -->
+    <link rel="stylesheet" href="css/plugins/fancybox.min.css">
+    <!-- fazesoft scss -->
+    <link rel="stylesheet" href="css/style.css?v=20261225d">
+    <!-- page name -->
+    <title>Bangladesh Cyber Alerts, December 2026: What to Do | FazeSoft</title>
+    <link rel="canonical" href="https://www.fazesoft.com/bangladesh-cyber-alerts-december-2026">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <meta name="theme-color" content="#000000">
+    <meta property="og:site_name" content="FazeSoft">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Bangladesh Cyber Alerts, December 2026: What to Do">
+    <meta property="og:description" content="Two December 2026 warnings from Bangladesh's cyber response team: a Microsoft 365 campaign and fake government documents. What happened and how to respond.">
+    <meta property="og:url" content="https://www.fazesoft.com/bangladesh-cyber-alerts-december-2026">
+    <meta property="og:image" content="https://www.fazesoft.com/img/blog/bangladesh-cyber-alerts-december-2026.webp">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Bangladesh Cyber Alerts, December 2026: What to Do - FazeSoft">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Bangladesh Cyber Alerts, December 2026: What to Do">
+    <meta name="twitter:description" content="Two December 2026 warnings from Bangladesh's cyber response team: a Microsoft 365 campaign and fake government documents. What happened and how to respond.">
+    <meta name="twitter:image" content="https://www.fazesoft.com/img/blog/bangladesh-cyber-alerts-december-2026.webp">
+    <meta property="article:published_time" content="2026-12-25">
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "headline": "Bangladesh Cyber Alerts, December 2026: What to Do",
+      "description": "Two December 2026 warnings from Bangladesh's cyber response team: a Microsoft 365 campaign and fake government documents. What happened and how to respond.",
+      "image": "https://www.fazesoft.com/img/blog/bangladesh-cyber-alerts-december-2026.webp",
+      "datePublished": "2026-12-25",
+      "dateModified": "2026-12-25",
+      "author": {
+        "@type": "Organization",
+        "name": "FazeSoft Team",
+        "url": "https://www.fazesoft.com/"
+      },
+      "publisher": {
+        "@id": "https://www.fazesoft.com/#organization"
+      },
+      "mainEntityOfPage": "https://www.fazesoft.com/bangladesh-cyber-alerts-december-2026",
+      "inLanguage": "en",
+      "citation": [
+        "https://www.thedailystar.net/news/crime-justice/cybercrime-and-scams/news/govt-cyber-team-warns-espionage-campaign-targeting-bangladeshi-organisations-4363206",
+        "https://bdnews24.com/bangladesh/m8skoa2eqc",
+        "https://en.prothomalo.com/bangladesh/p3tmxwh7mb",
+        "https://www.cirt.gov.bd/alerts"
+      ]
+    },
+    {
+      "@id": "https://www.fazesoft.com/#organization",
+      "@type": "Organization",
+      "name": "FazeSoft",
+      "url": "https://www.fazesoft.com/"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://www.fazesoft.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://www.fazesoft.com/blog"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Bangladesh Cyber Alerts, December 2026: What to Do",
+          "item": "https://www.fazesoft.com/bangladesh-cyber-alerts-december-2026"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+
+</head>
+
+<body>
+
+    <!-- wrapper -->
+    <div class="mil-wrapper" id="top">
+
+        <!-- cursor -->
+        <div class="mil-ball">
+            <span class="mil-icon-1">
+                <svg viewBox="0 0 128 128">
+                    <path
+                        d="M106.1,41.9c-1.2-1.2-3.1-1.2-4.2,0c-1.2,1.2-1.2,3.1,0,4.2L116.8,61H11.2l14.9-14.9c1.2-1.2,1.2-3.1,0-4.2	c-1.2-1.2-3.1-1.2-4.2,0l-20,20c-1.2,1.2-1.2,3.1,0,4.2l20,20c0.6,0.6,1.4,0.9,2.1,0.9s1.5-0.3,2.1-0.9c1.2-1.2,1.2-3.1,0-4.2	L11.2,67h105.5l-14.9,14.9c-1.2,1.2-1.2,3.1,0,4.2c0.6,0.6,1.4,0.9,2.1,0.9s1.5-0.3,2.1-0.9l20-20c1.2-1.2,1.2-3.1,0-4.2L106.1,41.9	z" />
+                </svg>
+            </span>
+            <div class="mil-more-text">More</div>
+            <div class="mil-choose-text">?hoose</div>
+        </div>
+        <!-- cursor end -->
+
+        <!-- preloader -->
+        <div class="mil-preloader">
+            <div class="mil-preloader-animation">
+                <div class="mil-pos-abs mil-animation-1">
+                    <p class="mil-h3 mil-muted mil-thin">Innovating</p>
+                    <p class="mil-h3 mil-muted">Software</p>
+                    <p class="mil-h3 mil-muted mil-thin">Solutions</p>
+                </div>
+                <div class="mil-pos-abs mil-animation-2">
+                    <div class="mil-reveal-frame">
+                        <p class="mil-reveal-box"></p>
+                        <p class="mil-h3 mil-muted mil-thin">fazesoft.com</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- preloader end -->
+
+        <!-- scrollbar progress -->
+        <div class="mil-progress-track">
+            <div class="mil-progress"></div>
+        </div>
+        <!-- scrollbar progress end -->
+
+        <!-- menu -->
+        <div class="mil-menu-frame">
+            <!-- frame clone -->
+            <div class="mil-frame-top">
+                <a href="/" class="mil-logo">FS.</a>
+                <button type="button" class="mil-menu-btn" aria-label="Menu" aria-expanded="false">
+                    <span></span>
+                </button>
+            </div>
+            <!-- frame clone end -->
+            <div class="container">
+                <div class="mil-menu-content">
+                    <div class="row">
+                        <div class="col-xl-5">
+
+                            <nav class="mil-main-menu" id="swupMenu">
+                                <ul>
+                                    <li class="mil-has-children" data-nav="home">
+                                        <a href="#.">Homepage</a>
+                                        <ul>
+                                            <li><a href="/">Landing page</a></li>
+                                            <li><a href="home-2">Founder</a></li>
+                                        </ul>
+                                    </li>
+                                    <!-- Portfolio menu removed -->
+                                    <li class="mil-has-children" data-nav="services">
+                                        <a href="#.">Services</a>
+                                        <ul>
+                                            <li><a href="services">All Services</a></li>
+                                            <li><a href="ecommerce-development">E-commerce Development</a></li>
+                                            <li><a href="property-management-software">Property Management Software</a></li>
+                                            <li><a href="service">Custom Software Development</a></li>
+                                            <li><a href="client-portal">Website Packages</a></li>
+                                        </ul>
+                                    </li>
+                                    <li class="mil-has-children" data-nav="products">
+                                        <a href="#.">Products</a>
+                                        <ul>
+                                            <li><a href="pos-software">POS Software</a></li>
+                                            <li><a href="billing-software">Billing Software</a></li>
+                                            <li><a href="inventory-management-software">Inventory Management</a></li>
+                                            <li><a href="property-preservation-software">Property Preservation</a></li>
+                                            <li><a href="products">All Industry Solutions</a></li>
+                                        </ul>
+                                    </li>
+                                    <li class="mil-has-children" data-nav="portal">
+                                        <a href="#.">Client Portal</a>
+                                        <ul>
+                                            <li><a href="client-portal#packages">All Packages &amp; Pricing</a></li>
+                                            <li><a href="client-portal#package-1">Package 1: Launch System ($999)</a></li>
+                                            <li><a href="client-portal#package-2">Package 2: Growth System ($1,499)</a></li>
+                                            <li><a href="client-portal#package-3">Package 3: Market Leader ($3,499)</a></li>
+                                            <li><a href="client-portal#compare">Compare Systems</a></li>
+                                            <li><a href="client-portal#onboarding">Order &amp; Onboarding</a></li>
+                                        </ul>
+                                    </li>
+                                    <li class="mil-has-children" data-nav="other">
+                                        <a href="#.">Other pages</a>
+                                        <ul>
+                                            <li><a href="team">Team</a></li>
+                                            <li><a href="contact">Contact</a></li>
+                                            <li><a href="blog">Blog List</a></li>
+                                            <li><a href="publication">Publication</a></li>
+                                            <li><a href="careers">Careers</a></li>
+                                        </ul>
+                                    </li>
+                                    <li>
+                                        <a href="contact"
+                                            class="mil-button mil-arrow-place mil-nav-cta"><span>Schedule a
+                                                Call</span></a>
+                                    </li>
+                                </ul>
+                            </nav>
+
+                        </div>
+                        <div class="col-xl-7">
+
+                            <div class="mil-menu-right-frame">
+                                <div class="mil-animation-in">
+                                    <div class="mil-animation-frame">
+                                        <div class="mil-animation mil-position-1 mil-scale" data-value-1="2"
+                                            data-value-2="2"></div>
+                                    </div>
+                                </div>
+                                <div class="mil-menu-right">
+                                    <div class="row">
+                                        <div class="col-lg-8 mil-mb-60">
+
+                                            <h6 class="mil-muted mil-mb-30">Solutions</h6>
+
+                                            <ul class="mil-menu-list">
+                                                <li><a href="ecommerce-development" class="mil-light-soft">E-commerce Development</a></li>
+                                                <li><a href="property-management-software" class="mil-light-soft">Property Management Software</a></li>
+                                                <li><a href="pos-software" class="mil-light-soft">POS Software</a></li>
+                                                <li><a href="billing-software" class="mil-light-soft">Billing Software</a></li>
+                                                <li><a href="inventory-management-software" class="mil-light-soft">Inventory Management</a></li>
+                                                <li><a href="property-preservation-software" class="mil-light-soft">Property Preservation</a></li>
+                                            </ul>
+
+                                        </div>
+                                        <div class="col-lg-4 mil-mb-60">
+
+                                            <h6 class="mil-muted mil-mb-30">Useful links</h6>
+
+                                            <ul class="mil-menu-list">
+                                                <li><a href="client-portal" class="mil-light-soft">Client Portal</a></li>
+                                                <li><a href="privacy-policy" class="mil-light-soft">Privacy Policy</a></li>
+                                                <li><a href="terms-of-service" class="mil-light-soft">Terms of Service</a></li>
+                                                <li><a href="cookie-policy" class="mil-light-soft">Cookie Policy</a></li>
+                                                <li><a href="careers" class="mil-light-soft">Careers</a></li>
+                                            </ul>
+
+                                        </div>
+                                    </div>
+                                    <div class="mil-divider mil-mb-60"></div>
+                                    <div class="row justify-content-between">
+
+                                        <div class="col-lg-4 mil-mb-60">
+
+                                            <h6 class="mil-muted mil-mb-30">Bangladesh</h6>
+
+                                            <p class="mil-light-soft mil-up">Dhaka, Bangladesh <span
+                                                    class="mil-no-wrap">+880 1793-268944</span></p>
+
+                                        </div>
+                                        <div class="col-lg-4 mil-mb-60">
+
+                                            <h6 class="mil-muted mil-mb-30">Global</h6>
+
+                                            <p class="mil-light-soft">Available Worldwide <span
+                                                    class="mil-no-wrap">fazesoft.2024@gmail.com</span></p>
+
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- menu end -->
+
+        <!-- curtain -->
+        <div class="mil-curtain"></div>
+        <!-- curtain end -->
+
+        <!-- frame -->
+        <div class="mil-frame">
+            <div class="mil-frame-top">
+                <a href="/" class="mil-logo">FS.</a>
+                <button type="button" class="mil-menu-btn" aria-label="Menu" aria-expanded="false">
+                    <span></span>
+                </button>
+            </div>
+            <div class="mil-frame-bottom">
+                <div class="mil-current-page"></div>
+                <div class="mil-back-to-top">
+                    <a href="#top" class="mil-link mil-dark mil-arrow-place">
+                        <span>Back to top</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+        <!-- frame end -->
+
+        <!-- content -->
+        <div class="mil-content">
+            <div id="swupMain" class="mil-main-transition">
+
+                <!-- banner -->
+                <div class="mil-inner-banner">
+                    <div class="mil-banner-content mil-center mil-up">
+                        <div class="container">
+                            <ul class="mil-breadcrumbs mil-center mil-mb-60">
+                                <li><a href="/">Homepage</a></li>
+                                <li><a href="blog">Blog</a></li>
+                                <li><a href="bangladesh-cyber-alerts-december-2026">Security News</a></li>
+                            </ul>
+                            <h1 class="mil-h2">Bangladesh Cyber Alerts, <span class="mil-thin">December 2026:</span> <br>What to Do</h1>
+                        </div>
+                    </div>
+                </div>
+                <!-- banner end -->
+
+                <!-- publication -->
+                <section id="blog">
+                    <div class="container mil-p-120-90">
+                        <div class="row justify-content-center">
+                            <div class="col-lg-12">
+
+                                <div class="mil-info mil-up mil-mb-90">
+                                    <div>Category: &nbsp;<span class="mil-dark">Security News</span></div>
+                                    <div>Date: &nbsp;<span class="mil-dark">December 25, 2026</span></div>
+                                    <div>Author: &nbsp;<span class="mil-dark">FazeSoft Team</span></div>
+                                </div>
+
+                            </div>
+                            <div class="col-lg-8 mil-article">
+
+                                <p class="mil-text-xl mil-dark mil-up mil-mb-60">In December 2026, Bangladesh's national cyber response team, BGD e-GOV CIRT, issued warnings about two campaigns aimed at organisations in the country. The main targets are government and critical infrastructure, but the methods work against any office.</p>
+
+                                <h2 class="mil-h5 mil-up mil-mb-30">Warning 1: attackers testing Microsoft 365 accounts</h2>
+                                <p class="mil-up mil-mb-30">On December 17, <a href="https://www.thedailystar.net/news/crime-justice/cybercrime-and-scams/news/govt-cyber-team-warns-espionage-campaign-targeting-bangladeshi-organisations-4363206" target="_blank" rel="noopener">The Daily Star reported</a> a CIRT warning about a campaign it calls "Caspian Raven", rated high. Attackers were trying to find out which Microsoft 365 accounts at Bangladeshi organisations are real. The report also describes password spraying, where a few common passwords are tried on many accounts, and phishing emails with harmful Word files.</p>
+                                <p class="mil-up mil-mb-60">The report says no compromise in Bangladesh has been confirmed. It also says a state-linked group is likely but not proven.</p>
+                                <h2 class="mil-h5 mil-up mil-mb-30">Warning 2: fake government documents</h2>
+                                <p class="mil-up mil-mb-30">On December 23, <a href="https://bdnews24.com/bangladesh/m8skoa2eqc" target="_blank" rel="noopener">bdnews24</a> and <a href="https://en.prothomalo.com/bangladesh/p3tmxwh7mb" target="_blank" rel="noopener">Prothom Alo</a> reported a second warning. Files made to look like official letters, meeting minutes and defence papers were being sent to government, defence and diplomatic offices.</p>
+                                <p class="mil-up mil-mb-60">The files are Windows shortcuts (.lnk) with a PowerPoint icon. Opening one downloads malware called DeskRAT, which gives the attacker access to the computer. The activity was seen from June to December.</p>
+                                <h2 class="mil-h5 mil-up mil-mb-30">What to do this week</h2>
+                                <ol class="mil-article-list mil-up mil-mb-60">
+                                    <li><strong>Turn on MFA for every email account</strong>, including the owner, accounts and shared mailboxes.</li>
+                                    <li><strong>Read the sign-in records.</strong> In Microsoft 365 or Google Workspace, look for many failed logins, unknown countries and logins at strange hours.</li>
+                                    <li><strong>Block macros</strong> in Office files that come from the internet.</li>
+                                    <li><strong>Block or quarantine .lnk files</strong> in email, including inside ZIP files. Real documents are not sent as shortcuts.</li>
+                                    <li><strong>Confirm unexpected official letters</strong> by calling the office on a number you already have.</li>
+                                    <li><strong>Close old accounts</strong> and change any password that is short, shared or reused.</li>
+                                </ol>
+                                <h2 class="mil-h5 mil-up mil-mb-30">If someone already opened a file</h2>
+                                <p class="mil-up mil-mb-60">Disconnect that computer from the network, but do not format it. Change the user's passwords from another device, sign out all sessions, and keep the email and the file as evidence. Then get an expert to examine the machine and report it to CIRT.</p>
+                                <h2 class="mil-h5 mil-up mil-mb-30">What is still not known</h2>
+                                <p class="mil-up mil-mb-30">The reports do not say whether the two campaigns are connected. This article is based on the news reports, not on the full technical advisories, so security teams should read the original notices.</p>
+                                <p class="mil-up mil-mb-60">New notices appear on the <a href="https://www.cirt.gov.bd/alerts" target="_blank" rel="noopener">CIRT alerts page</a>. For the everyday basics, use our <a href="device-app-security-checklist">device and app security checklist</a>.</p>
+                                <h2 class="mil-h5 mil-up mil-mb-30">Sources</h2>
+                                <ul class="mil-article-list mil-up mil-mb-60">
+                                    <li><a href="https://www.thedailystar.net/news/crime-justice/cybercrime-and-scams/news/govt-cyber-team-warns-espionage-campaign-targeting-bangladeshi-organisations-4363206" target="_blank" rel="noopener">The Daily Star, December 17, 2026</a></li>
+                                    <li><a href="https://bdnews24.com/bangladesh/m8skoa2eqc" target="_blank" rel="noopener">bdnews24, December 23, 2026</a></li>
+                                    <li><a href="https://en.prothomalo.com/bangladesh/p3tmxwh7mb" target="_blank" rel="noopener">Prothom Alo English, December 23, 2026</a></li>
+                                    <li><a href="https://www.cirt.gov.bd/alerts" target="_blank" rel="noopener">BGD e-GOV CIRT: Alerts</a></li>
+                                </ul>
+
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                <!-- publication end -->
+
+                <!-- similar -->
+                <section class="mil-soft-bg">
+                    <div class="container mil-p-120-60">
+                        <div class="row align-items-center mil-mb-30">
+                            <div class="col-lg-6 mil-mb-30">
+                                <h3 class="mil-up">Similar Publications:</h3>
+                            </div>
+                            <div class="col-lg-6 mil-mb-30">
+                                <div class="mil-adaptive-right mil-up">
+                                    <a href="blog" class="mil-link mil-dark mil-arrow-place">
+                                        <span>View all</span>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-lg-6">
+                                <a href="device-app-security-checklist" class="mil-blog-card mil-mb-60">
+                                    <div class="mil-post-descr">
+                                        <div class="mil-labels mil-up mil-mb-30">
+                                            <div class="mil-label mil-upper mil-accent">CYBERSECURITY</div>
+                                            <div class="mil-label mil-upper">December 25, 2026</div>
+                                        </div>
+                                        <h4 class="mil-up mil-mb-30">How to Keep Your Phone, Laptop and Apps Secure</h4>
+                                        <p class="mil-post-text mil-up mil-mb-30">A plain checklist for phones, laptops, accounts and business apps, plus what to do in the first hour if something goes wrong.</p>
+                                        <div class="mil-link mil-dark mil-arrow-place mil-up">
+                                            <span>Read more</span>
+                                        </div>
+                                    </div>
+                                </a>
+                            </div>
+                            <div class="col-lg-6">
+                                <a href="gpt-6-3-astra-guide" class="mil-blog-card mil-mb-60">
+                                    <div class="mil-post-descr">
+                                        <div class="mil-labels mil-up mil-mb-30">
+                                            <div class="mil-label mil-upper mil-accent">AI</div>
+                                            <div class="mil-label mil-upper">December 25, 2026</div>
+                                        </div>
+                                        <h4 class="mil-up mil-mb-30">How to Use GPT-6.3 Astra Productively</h4>
+                                        <p class="mil-post-text mil-up mil-mb-30">Who can use it, what it does well, and how to brief it for long tasks, video and code without trusting it blindly.</p>
+                                        <div class="mil-link mil-dark mil-arrow-place mil-up">
+                                            <span>Read more</span>
+                                        </div>
+                                    </div>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                <!-- similar end -->
+
+                <!-- footer -->
+                <footer class="mil-dark-bg">
+                    <div class="mi-invert-fix">
+                        <div class="container mil-p-120-60">
+                            <div class="row justify-content-between">
+                                <div class="col-md-4 col-lg-4 mil-mb-60">
+
+                                    <div class="mil-muted mil-logo mil-up mil-mb-30">FazeSoft.</div>
+
+                                    <p class="mil-light-soft mil-up mil-mb-30">Subscribe to our newsletter:</p>
+
+                                    <form class="mil-subscribe-form mil-up" data-fs-form="newsletter" novalidate>
+                                        <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" class="mil-hp">
+                                        <input type="email" name="email" required autocomplete="email" aria-label="Your email address" placeholder="Enter your email">
+                                        <button type="submit"
+                                            class="mil-button mil-icon-button-sm mil-arrow-place" aria-label="Subscribe"></button>
+                                    </form>
+
+                                </div>
+                                <div class="col-md-7 col-lg-6">
+                                    <div class="row justify-content-end">
+                                        <div class="col-md-6 col-lg-7">
+
+                                            <nav class="mil-footer-menu mil-mb-60">
+                                                <ul>
+                                                    <li class="mil-up">
+                                                        <a href="/">Home</a>
+                                                    </li>
+                                                    <!-- Portfolio removed -->
+                                                    <li class="mil-up">
+                                                        <a href="services">Services</a>
+                                                    </li>
+                                                    <li class="mil-up">
+                                                        <a href="client-portal">Client Portal</a>
+                                                    </li>
+                                                    <li class="mil-up">
+                                                        <a href="contact">Contact</a>
+                                                    </li>
+                                                    <li class="mil-up mil-active">
+                                                        <a href="blog">Blog</a>
+                                                    </li>
+                                                </ul>
+                                            </nav>
+
+                                        </div>
+                                        <div class="col-md-6 col-lg-5">
+
+                                            <ul class="mil-menu-list mil-up mil-mb-60">
+                                                <li><a href="privacy-policy" class="mil-light-soft">Privacy Policy</a></li>
+                                                <li><a href="terms-of-service" class="mil-light-soft">Terms of Service</a></li>
+                                                <li><a href="cookie-policy" class="mil-light-soft">Cookie Policy</a></li>
+                                                <li><a href="careers" class="mil-light-soft">Careers</a></li>
+                                            </ul>
+
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="row justify-content-between flex-sm-row-reverse">
+                                <div class="col-md-7 col-lg-6">
+
+                                    <div class="row justify-content-between">
+
+                                        <div class="col-md-6 col-lg-5 mil-mb-60">
+
+                                            <h6 class="mil-muted mil-up mil-mb-30">Bangladesh</h6>
+
+                                            <p class="mil-light-soft mil-up">Dhaka, Bangladesh <span
+                                                    class="mil-no-wrap">+880 1793-268944</span></p>
+
+                                        </div>
+                                        <div class="col-md-6 col-lg-5 mil-mb-60">
+
+                                            <h6 class="mil-muted mil-up mil-mb-30">Global</h6>
+
+                                            <p class="mil-light-soft mil-up">Available Worldwide <span
+                                                    class="mil-no-wrap">fazesoft.2024@gmail.com</span></p>
+
+                                        </div>
+                                    </div>
+
+                                </div>
+                                <div class="col-md-4 col-lg-6 mil-mb-60">
+
+                                    <div class="mil-vert-between">
+                                        <div class="mil-mb-30">
+                                            <ul class="mil-social-icons mil-up">
+                                                <li><a href="https://www.facebook.com/people/Faze-Soft/61574109650637/" target="_blank" rel="noopener noreferrer" data-no-swup class="social-icon"> <i
+                                                            class="fab fa-facebook-f"></i></a></li>
+                                                <li><a href="https://www.linkedin.com/company/fazesoft/?viewAsMember=true" target="_blank" rel="noopener noreferrer" data-no-swup class="social-icon"> <i
+                                                            class="fab fa-linkedin-in"></i></a></li>
+                                            </ul>
+                                        </div>
+                                        <p class="mil-light-soft mil-up">© Copyright 2026 - FazeSoft. All Rights
+                                            Reserved.</p>
+                                    </div>
+
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </footer>
+                <!-- footer end -->
+
+                <!-- hidden elements -->
+                <div class="mil-hidden-elements">
+                    <div class="mil-dodecahedron">
+                        <div class="mil-pentagon">
+                            <div></div>
+                            <div></div>
+                            <div></div>
+                            <div></div>
+                            <div></div>
+                        </div>
+                        <div class="mil-pentagon">
+                            <div></div>
+                            <div></div>
+                            <div></div>
+                            <div></div>
+                            <div></div>
+                        </div>
+                        <div class="mil-pentagon">
+                            <div></div>
+                            <div></div>
+                            <div></div>
+                            <div></div>
+                            <div></div>
+                        </div>
+                        <div class="mil-pentagon">
+                            <div></div>
+                            <div></div>
+                            <div></div>
+                            <div></div>
+                            <div></div>
+                        </div>
+                        <div class="mil-pentagon">
+                            <div></div>
+                            <div></div>
+                            <div></div>
+                            <div></div>
+                            <div></div>
+                        </div>
+                        <div class="mil-pentagon">
+                            <div></div>
+                            <div></div>
+                            <div></div>
+                            <div></div>
+                            <div></div>
+                        </div>
+                        <div class="mil-pentagon">
+                            <div></div>
+                            <div></div>
+                            <div></div>
+                            <div></div>
+                            <div></div>
+                        </div>
+                        <div class="mil-pentagon">
+                            <div></div>
+                            <div></div>
+                            <div></div>
+                            <div></div>
+                            <div></div>
+                        </div>
+                        <div class="mil-pentagon">
+                            <div></div>
+                            <div></div>
+                            <div></div>
+                            <div></div>
+                            <div></div>
+                        </div>
+                        <div class="mil-pentagon">
+                            <div></div>
+                            <div></div>
+                            <div></div>
+                            <div></div>
+                            <div></div>
+                        </div>
+                        <div class="mil-pentagon">
+                            <div></div>
+                            <div></div>
+                            <div></div>
+                            <div></div>
+                            <div></div>
+                        </div>
+                        <div class="mil-pentagon">
+                            <div></div>
+                            <div></div>
+                            <div></div>
+                            <div></div>
+                            <div></div>
+                        </div>
+                    </div>
+
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="mil-arrow">
+                        <path
+                            d="M 14 5.3417969 C 13.744125 5.3417969 13.487969 5.4412187 13.292969 5.6367188 L 13.207031 5.7226562 C 12.816031 6.1136563 12.816031 6.7467188 13.207031 7.1367188 L 17.070312 11 L 4 11 C 3.448 11 3 11.448 3 12 C 3 12.552 3.448 13 4 13 L 17.070312 13 L 13.207031 16.863281 C 12.816031 17.254281 12.816031 17.887344 13.207031 18.277344 L 13.292969 18.363281 C 13.683969 18.754281 14.317031 18.754281 14.707031 18.363281 L 20.363281 12.707031 C 20.754281 12.316031 20.754281 11.682969 20.363281 11.292969 L 14.707031 5.6367188 C 14.511531 5.4412187 14.255875 5.3417969 14 5.3417969 z" />
+                    </svg>
+
+                    <svg width="250" viewBox="0 0 300 1404" fill="none" xmlns="http://www.w3.org/2000/svg"
+                        class="mil-lines">
+                        <path fill-rule="evenodd" clip-rule="evenodd"
+                            d="M1 892L1 941H299V892C299 809.71 232.29 743 150 743C67.7096 743 1 809.71 1 892ZM0 942H300V892C300 809.157 232.843 742 150 742C67.1573 742 0 809.157 0 892L0 942Z"
+                            class="mil-move" />
+                        <path fill-rule="evenodd" clip-rule="evenodd"
+                            d="M299 146V97L1 97V146C1 228.29 67.7096 295 150 295C232.29 295 299 228.29 299 146ZM300 96L0 96V146C0 228.843 67.1573 296 150 296C232.843 296 300 228.843 300 146V96Z"
+                            class="mil-move" />
+                        <path fill-rule="evenodd" clip-rule="evenodd" d="M299 1H1V1403H299V1ZM0 0V1404H300V0H0Z" />
+                        <path fill-rule="evenodd" clip-rule="evenodd"
+                            d="M150 -4.37115e-08L150 1404L149 1404L149 0L150 -4.37115e-08Z" />
+                        <path fill-rule="evenodd" clip-rule="evenodd"
+                            d="M150 1324C232.29 1324 299 1257.29 299 1175C299 1092.71 232.29 1026 150 1026C67.7096 1026 1 1092.71 1 1175C1 1257.29 67.7096 1324 150 1324ZM150 1325C232.843 1325 300 1257.84 300 1175C300 1092.16 232.843 1025 150 1025C67.1573 1025 0 1092.16 0 1175C0 1257.84 67.1573 1325 150 1325Z"
+                            class="mil-move" />
+                        <path fill-rule="evenodd" clip-rule="evenodd" d="M300 1175H0V1174H300V1175Z" class="mil-move" />
+                        <path fill-rule="evenodd" clip-rule="evenodd"
+                            d="M150 678C232.29 678 299 611.29 299 529C299 446.71 232.29 380 150 380C67.7096 380 1 446.71 1 529C1 611.29 67.7096 678 150 678ZM150 679C232.843 679 300 611.843 300 529C300 446.157 232.843 379 150 379C67.1573 379 0 446.157 0 529C0 611.843 67.1573 679 150 679Z"
+                            class="mil-move" />
+                        <path fill-rule="evenodd" clip-rule="evenodd" d="M299 380H1V678H299V380ZM0 379V679H300V379H0Z"
+                            class="mil-move" />
+                    </svg>
+                </div>
+                <!-- hidden elements end -->
+
+            </div>
+        </div>
+        <!-- content -->
+    </div>
+    <!-- wrapper end -->
+
+    <!-- nav loader -->
+    <!-- jQuery js -->
+    <script src="js/plugins/jquery.min.js"></script>
+    <!-- swup js -->
+    <script src="js/plugins/swup.min.js"></script>
+    <!-- swiper js -->
+    <script src="js/plugins/swiper.min.js"></script>
+    <!-- fancybox js -->
+    <script src="js/plugins/fancybox.min.js"></script>
+    <!-- gsap js -->
+    <script src="js/plugins/gsap.min.js"></script>
+    <!-- scroll smoother -->
+    <script src="js/plugins/smooth-scroll.js"></script>
+    <!-- scroll trigger js -->
+    <script src="js/plugins/ScrollTrigger.min.js"></script>
+    <!-- scroll to js -->
+    <script src="js/plugins/ScrollTo.min.js"></script>
+    <!-- fazesoft js -->
+    <script src="js/main.js?v=20261225d"></script>
+
+</body>
+
+</html>

@@ -27,72 +27,75 @@ $(function () {
 
 
 
-    var timeline = gsap.timeline();
+    // the script in <head> adds .mil-seen when this visitor already saw the intro
+    if (!document.documentElement.classList.contains('mil-seen')) {
+        var timeline = gsap.timeline();
 
-    timeline.to(".mil-preloader-animation", {
-        opacity: 1,
-    });
+        timeline.to(".mil-preloader-animation", {
+            opacity: 1,
+        });
 
-    timeline.fromTo(
-        ".mil-animation-1 .mil-h3", {
-        y: "30px",
-        opacity: 0
-    }, {
-        y: "0px",
-        opacity: 1,
-        stagger: 0.4
-    },
-    );
-
-    timeline.to(".mil-animation-1 .mil-h3", {
-        opacity: 0,
-        y: '-30',
-    }, "+=.3");
-
-    timeline.fromTo(".mil-reveal-box", 0.1, {
-        opacity: 0,
-    }, {
-        opacity: 1,
-        x: '-30',
-    });
-
-    timeline.to(".mil-reveal-box", 0.45, {
-        width: "100%",
-        x: 0,
-    }, "+=.1");
-    timeline.to(".mil-reveal-box", {
-        right: "0"
-    });
-    timeline.to(".mil-reveal-box", 0.3, {
-        width: "0%"
-    });
-    timeline.fromTo(".mil-animation-2 .mil-h3", {
-        opacity: 0,
-    }, {
-        opacity: 1,
-    }, "-=.5");
-    timeline.to(".mil-animation-2 .mil-h3", 0.6, {
-        opacity: 0,
-        y: '-30'
-    }, "+=.5");
-    timeline.to(".mil-preloader", 0.8, {
-        opacity: 0,
-        ease: 'sine',
-    }, "+=.2");
-    timeline.fromTo(".mil-up", 0.8, {
-        opacity: 0,
-        y: 40,
-        scale: .98,
-        ease: 'sine',
-
-    }, {
-        y: 0,
-        opacity: 1,
-        scale: 1,
-        onComplete: function () {
-            $('.mil-preloader').addClass("mil-hidden");
+        timeline.fromTo(
+            ".mil-animation-1 .mil-h3", {
+            y: "30px",
+            opacity: 0
+        }, {
+            y: "0px",
+            opacity: 1,
+            stagger: 0.4
         },
-    }, "-=1");
+        );
+
+        timeline.to(".mil-animation-1 .mil-h3", {
+            opacity: 0,
+            y: '-30',
+        }, "+=.3");
+
+        timeline.fromTo(".mil-reveal-box", 0.1, {
+            opacity: 0,
+        }, {
+            opacity: 1,
+            x: '-30',
+        });
+
+        timeline.to(".mil-reveal-box", 0.45, {
+            width: "100%",
+            x: 0,
+        }, "+=.1");
+        timeline.to(".mil-reveal-box", {
+            right: "0"
+        });
+        timeline.to(".mil-reveal-box", 0.3, {
+            width: "0%"
+        });
+        timeline.fromTo(".mil-animation-2 .mil-h3", {
+            opacity: 0,
+        }, {
+            opacity: 1,
+        }, "-=.5");
+        timeline.to(".mil-animation-2 .mil-h3", 0.6, {
+            opacity: 0,
+            y: '-30'
+        }, "+=.5");
+        timeline.to(".mil-preloader", 0.8, {
+            opacity: 0,
+            ease: 'sine',
+        }, "+=.2");
+        timeline.fromTo(".mil-up", 0.8, {
+            opacity: 0,
+            y: 40,
+            scale: .98,
+            ease: 'sine',
+
+        }, {
+            y: 0,
+            opacity: 1,
+            scale: 1,
+            onComplete: function () {
+                $('.mil-preloader').addClass("mil-hidden");
+            },
+        }, "-=1");
+    }
 
     function scrollToHash(hash, duration) {
         if (!hash || hash.length < 2 || hash === '#.') return false;
@@ -324,10 +327,23 @@ $(function () {
         });
     });
 
+    function setMenu(open) {
+        $('.mil-menu-btn').toggleClass('mil-active', open).attr('aria-expanded', String(open));
+        $('.mil-menu, .mil-menu-frame').toggleClass('mil-active', open);
+    }
+
     $('.mil-menu-btn').on("click", function () {
-        $('.mil-menu-btn').toggleClass('mil-active');
-        $('.mil-menu').toggleClass('mil-active');
-        $('.mil-menu-frame').toggleClass('mil-active');
+        const open = !$('.mil-menu-frame').hasClass('mil-active');
+        setMenu(open);
+        // on wide screens the open menu covers the first button, so move focus to the visible one
+        const target = $(open ? '.mil-menu-frame .mil-menu-btn' : '.mil-frame .mil-menu-btn').filter(':visible')[0];
+        if (target) target.focus({ preventScroll: true });
+    });
+
+    $(document).on('keydown', function (e) {
+        if (e.key !== 'Escape' || !$('.mil-menu-frame').hasClass('mil-active')) return;
+        setMenu(false);
+        $('.mil-frame .mil-menu-btn')[0].focus({ preventScroll: true });
     });
 
     $('.mil-has-children a').on('click', function () {
@@ -366,6 +382,8 @@ $(function () {
             }
         });
     });
+    // the reveals above now control these elements
+    document.documentElement.classList.remove('mil-wait');
 
     const scaleImage = document.querySelectorAll(".mil-scale");
 
@@ -736,9 +754,7 @@ $(function () {
          menu
 
         ***************************/
-        $('.mil-menu-btn').removeClass('mil-active');
-        $('.mil-menu').removeClass('mil-active');
-        $('.mil-menu-frame').removeClass('mil-active');
+        setMenu(false);
         /***************************
 
         append

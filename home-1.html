@@ -4,6 +4,15 @@
 <head>
 
     <meta charset="UTF-8">
+    <!-- intro animation: once per visit, and again on a refresh -->
+    <script>
+        (function () {
+            var nav = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
+            var seen = /(^|; )fs_intro=1/.test(document.cookie);
+            if (seen && !(nav && nav.type === 'reload')) document.documentElement.className += ' mil-seen mil-wait';
+            document.cookie = 'fs_intro=1; path=/; SameSite=Lax' + (location.protocol === 'https:' ? '; Secure' : '');
+        })();
+    </script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description"
         content="FazeSoft is a software and AI development company in Dhaka, Bangladesh. We build e-commerce, property management, billing and POS software, and AI solutions.">
@@ -31,7 +40,7 @@
     <!-- fancybox css -->
     <link rel="stylesheet" href="css/plugins/fancybox.min.css">
     <!-- fazesoft scss -->
-    <link rel="stylesheet" href="css/style.css?v=20261225c">
+    <link rel="stylesheet" href="css/style.css?v=20261225d">
     <!-- page name -->
     <title>FazeSoft - Innovative Software &amp; AI Development Company</title>
     <link rel="canonical" href="https://www.fazesoft.com/">
@@ -206,9 +215,9 @@
             <!-- frame clone -->
             <div class="mil-frame-top">
                 <a href="/" class="mil-logo">FS.</a>
-                <div class="mil-menu-btn">
+                <button type="button" class="mil-menu-btn" aria-label="Menu" aria-expanded="false">
                     <span></span>
-                </div>
+                </button>
             </div>
             <!-- frame clone end -->
             <div class="container">
@@ -366,9 +375,9 @@
         <div class="mil-frame">
             <div class="mil-frame-top">
                 <a href="/" class="mil-logo">FS.</a>
-                <div class="mil-menu-btn">
+                <button type="button" class="mil-menu-btn" aria-label="Menu" aria-expanded="false">
                     <span></span>
-                </div>
+                </button>
             </div>
             <div class="mil-frame-bottom">
                 <div class="mil-current-page"></div>
@@ -972,87 +981,64 @@
                         </div>
                         <div class="row">
                             <div class="col-lg-6">
-
-                                <a href="blog-1" class="mil-blog-card mil-mb-60">
+                                <a href="claude-opus-5-6-guide" class="mil-blog-card mil-mb-60">
                                     <div class="mil-post-descr">
                                         <div class="mil-labels mil-up mil-mb-30">
                                             <div class="mil-label mil-upper mil-accent">AI</div>
-                                            <div class="mil-label mil-upper">March 18, 2026</div>
+                                            <div class="mil-label mil-upper">December 25, 2026</div>
                                         </div>
-                                        <h4 class="mil-up mil-mb-30">Practical AI Governance for Enterprise Teams
-                                        </h4>
-                                        <p class="mil-post-text mil-up mil-mb-30">AI adoption is accelerating across
-                                            product and operations teams, but many organizations still deploy models
-                                            without clear ownership and review controls. That gap introduces avoidable
-                                            risk in compliance, security, and customer trust.</p>
+                                        <h4 class="mil-up mil-mb-30">How to Get Better Work from Claude Opus 5.6</h4>
+                                        <p class="mil-post-text mil-up mil-mb-30">Write the task clearly, pick the right effort level, and check the numbers. What Anthropic's own guide says, turned into steps you can use today.</p>
                                         <div class="mil-link mil-dark mil-arrow-place mil-up">
                                             <span>Read more</span>
                                         </div>
                                     </div>
                                 </a>
-
                             </div>
                             <div class="col-lg-6">
-
-                                <a href="blog-2" class="mil-blog-card mil-mb-60">
+                                <a href="gpt-6-3-astra-guide" class="mil-blog-card mil-mb-60">
                                     <div class="mil-post-descr">
                                         <div class="mil-labels mil-up mil-mb-30">
-                                            <div class="mil-label mil-upper mil-accent">MACHINE LEARNING</div>
-                                            <div class="mil-label mil-upper">February 27, 2026</div>
+                                            <div class="mil-label mil-upper mil-accent">AI</div>
+                                            <div class="mil-label mil-upper">December 25, 2026</div>
                                         </div>
-                                        <h4 class="mil-up mil-mb-30">What Makes an ML Model Production-Ready
-                                        </h4>
-                                        <p class="mil-post-text mil-up mil-mb-30">High model accuracy in a notebook does
-                                            not guarantee business value in production. Real systems must handle noisy
-                                            inputs, feature drift, and changing user behavior.</p>
+                                        <h4 class="mil-up mil-mb-30">How to Use GPT-6.3 Astra Productively</h4>
+                                        <p class="mil-post-text mil-up mil-mb-30">Who can use it, what it does well, and how to brief it for long tasks, video and code without trusting it blindly.</p>
                                         <div class="mil-link mil-dark mil-arrow-place mil-up">
                                             <span>Read more</span>
                                         </div>
                                     </div>
                                 </a>
-
                             </div>
                             <div class="col-lg-6">
-
-                                <a href="blog-3" class="mil-blog-card mil-mb-60">
+                                <a href="device-app-security-checklist" class="mil-blog-card mil-mb-60">
                                     <div class="mil-post-descr">
                                         <div class="mil-labels mil-up mil-mb-30">
-                                            <div class="mil-label mil-upper mil-accent">SOFTWARE ENGINEERING</div>
-                                            <div class="mil-label mil-upper">January 30, 2026</div>
+                                            <div class="mil-label mil-upper mil-accent">CYBERSECURITY</div>
+                                            <div class="mil-label mil-upper">December 25, 2026</div>
                                         </div>
-                                        <h4 class="mil-up mil-mb-30">Building Reliable Microservices Without
-                                            Overengineering
-                                        </h4>
-                                        <p class="mil-post-text mil-up mil-mb-30">Microservices can improve team
-                                            autonomy, but complexity rises quickly when boundaries are unclear. Many
-                                            failures are caused by premature decomposition.</p>
+                                        <h4 class="mil-up mil-mb-30">How to Keep Your Phone, Laptop and Apps Secure</h4>
+                                        <p class="mil-post-text mil-up mil-mb-30">A plain checklist for phones, laptops, accounts and business apps, plus what to do in the first hour if something goes wrong.</p>
                                         <div class="mil-link mil-dark mil-arrow-place mil-up">
                                             <span>Read more</span>
                                         </div>
                                     </div>
                                 </a>
-
                             </div>
                             <div class="col-lg-6">
-
-                                <a href="blog-4" class="mil-blog-card mil-mb-60">
+                                <a href="bangladesh-cyber-alerts-december-2026" class="mil-blog-card mil-mb-60">
                                     <div class="mil-post-descr">
                                         <div class="mil-labels mil-up mil-mb-30">
-                                            <div class="mil-label mil-upper mil-accent">WEB DEVELOPMENT</div>
-                                            <div class="mil-label mil-upper">April 6, 2026</div>
+                                            <div class="mil-label mil-upper mil-accent">SECURITY NEWS</div>
+                                            <div class="mil-label mil-upper">December 25, 2026</div>
                                         </div>
-                                        <h4 class="mil-up mil-mb-30">Modern Frontend Performance Beyond Lighthouse
-                                            Scores
-                                        </h4>
-                                        <p class="mil-post-text mil-up mil-mb-30">Many teams optimize for synthetic
-                                            benchmarks but miss the bottlenecks users feel in daily interactions. Real
-                                            performance strategy starts with field data, not only lab scores.</p>
+                                        <h4 class="mil-up mil-mb-30">Bangladesh Cyber Alerts, December 2026: What to Do</h4>
+                                        <p class="mil-post-text mil-up mil-mb-30">The national cyber response team warned about a Microsoft 365 campaign and fake government documents. What is known, and what to check in your office.</p>
                                         <div class="mil-link mil-dark mil-arrow-place mil-up">
                                             <span>Read more</span>
                                         </div>
                                     </div>
                                 </a>
-
                             </div>
                         </div>
                     </div>
@@ -1313,7 +1299,7 @@
     <!-- scroll to js -->
     <script src="js/plugins/ScrollTo.min.js"></script>
     <!-- fazesoft js -->
-    <script src="js/main.js?v=20261225c"></script>
+    <script src="js/main.js?v=20261225d"></script>
 
 </body>
 
