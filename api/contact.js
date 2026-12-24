@@ -89,6 +89,8 @@ module.exports = async function handler(req, res) {
     let subject;
     if (formKind === 'booking') {
       subject = `[Booking Request] ${pkg ? pkg + ' - ' : ''}${name || email}`;
+    } else if (formKind === 'trial') {
+      subject = `[Trial Request] ${pkg ? pkg + ' - ' : ''}${name || email}`;
     } else if (formKind === 'newsletter') {
       subject = `[Newsletter Signup] ${email}`;
     } else {
@@ -97,7 +99,7 @@ module.exports = async function handler(req, res) {
 
     // Construct clean, styled HTML email table with escaped values
     const rows = [
-      { label: 'Form Type', value: formKind.toUpperCase() },
+      { label: 'Form Type', value: escapeHtml(formKind.toUpperCase()) },
       name ? { label: 'Name', value: escapeHtml(name) } : null,
       { label: 'Email', value: `<a href="mailto:${escapeHtml(email)}">${escapeHtml(email)}</a>` },
       phone ? { label: 'Phone', value: escapeHtml(phone) } : null,

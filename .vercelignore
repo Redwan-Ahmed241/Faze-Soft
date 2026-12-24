@@ -1,0 +1,7 @@
+# Internal files that must not be served publicly
+docs
+.claude
+README.md
+fazesoft_website_audit.md
+top-services.md
+dev_server.py

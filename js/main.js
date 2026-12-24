@@ -1147,6 +1147,7 @@ with the message pre-filled, so no enquiry is ever lost.
     var SUBJECTS = {
         contact: 'New website enquiry',
         booking: 'New package booking request',
+        trial: 'New product trial request',
         newsletter: 'New newsletter subscriber'
     };
 
@@ -1270,6 +1271,9 @@ with the message pre-filled, so no enquiry is ever lost.
             } else if (kind === 'booking') {
                 msg = '<strong>Thank you' + name + '!</strong> Your request for <strong>' + escapeHtml(data.Package || 'your package') +
                     '</strong> has been received. Our team will email you within 12 hours with onboarding details and a kickoff call slot.';
+            } else if (kind === 'trial') {
+                msg = '<strong>Thank you' + name + '!</strong> We have your request about <strong>' + escapeHtml(data.Package || 'our software') +
+                    '</strong> and will reply by email or phone.';
             } else {
                 msg = '<strong>Thank you' + name + '!</strong> Your message has been sent. We usually reply within one business day.';
             }
