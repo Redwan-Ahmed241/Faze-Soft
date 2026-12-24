@@ -1,0 +1,22 @@
+# FazeSoft
+
+> FazeSoft is a software and AI development company in Dhaka, Bangladesh. Its main expertise is e-commerce websites and property management software. It also builds custom web and mobile applications and AI solutions, and is developing its own business software products.
+
+Contact: fazesoft.2024@gmail.com, +880 1793-268944
+
+## Services and products
+
+- [E-commerce Development](https://www.fazesoft.com/ecommerce-development) (core expertise): FazeSoft builds custom e-commerce websites with cash on delivery, delivery zones, stock control and an admin panel. Based in Dhaka, working with clients worldwide.
+- [Property Management Software](https://www.fazesoft.com/property-management-software) (core expertise): Custom property management software and real estate websites: rooms and units, rent schedules, documents and role-based access. Built by FazeSoft for UK and global clients.
+- [POS Software](https://www.fazesoft.com/pos-software) (in development): FazeSoft is building POS software for shops and restaurants in Bangladesh: fast billing, stock, dues and daily reports. Apply for a free early trial.
+- [Billing Software](https://www.fazesoft.com/billing-software) (available now): Make bills and cash memos in Bangla or English on your phone, track paid and due, and share on WhatsApp. Works offline. Set up by FazeSoft with your own bill design.
+- [Inventory Management](https://www.fazesoft.com/inventory-management-software) (in development): Inventory management software for shops, wholesalers and warehouses in Bangladesh. FazeSoft is building it now. Apply for early access or request a custom system.
+- [Property Preservation](https://www.fazesoft.com/property-preservation-software) (in development): Work order software for property preservation and field service companies: crews, photos, bids and invoices in one place. In development at FazeSoft, early access open.
+- [Custom software development](https://www.fazesoft.com/service)
+- [Website packages and prices](https://www.fazesoft.com/client-portal)
+
+## Company
+
+- [Team](https://www.fazesoft.com/team)
+- [Contact](https://www.fazesoft.com/contact)
+- [Blog](https://www.fazesoft.com/blog)
