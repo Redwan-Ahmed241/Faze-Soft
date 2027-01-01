@@ -19,6 +19,50 @@ function escapeHtml(str) {
 // Strict RFC 5322-compliant email validation regex
 const EMAIL_REGEX = /^[a-zA-Z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?(?:\.[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?)+$/;
 
+// Rate limit: each visitor (by IP address) may send 5 messages every 10 minutes.
+// Counts live in this server instance's memory, so they reset when it restarts and
+// are not shared between instances. This slows down simple floods; a large attack
+// needs a Vercel Firewall rule as well.
+const RATE_LIMIT = 5;
+const RATE_WINDOW_MS = 10 * 60 * 1000;
+const MAX_TRACKED_IPS = 5000;
+const recentSends = new Map(); // ip -> { count, resetAt }
+
+// Vercel sets x-real-ip itself, so a visitor cannot fake it
+function clientIp(req) {
+  const headers = req.headers || {};
+  return String(headers['x-real-ip'] || (req.socket && req.socket.remoteAddress) || 'unknown');
+}
+
+// Counts one send. Returns 0 if it is allowed, or the seconds to wait if it is not.
+function secondsUntilAllowed(ip) {
+  const now = Date.now();
+  let entry = recentSends.get(ip);
+  if (!entry || entry.resetAt <= now) {
+    if (recentSends.size >= MAX_TRACKED_IPS) {
+      for (const [key, value] of recentSends) {
+        if (value.resetAt <= now) recentSends.delete(key);
+      }
+      // Still full: forget the oldest so memory cannot grow without end
+      if (recentSends.size >= MAX_TRACKED_IPS) recentSends.delete(recentSends.keys().next().value);
+    }
+    entry = { count: 0, resetAt: now + RATE_WINDOW_MS };
+    recentSends.delete(ip);
+    recentSends.set(ip, entry);
+  }
+  if (entry.count >= RATE_LIMIT) return Math.ceil((entry.resetAt - now) / 1000);
+  entry.count += 1;
+  return 0;
+}
+
+// What the visitor sees when the fault is ours. The real reason goes to the server log only.
+const SEND_FAILED = 'Your message could not be sent right now. Please try again later or email us directly.';
+
+// Only text counts as a field value; anything else is treated as empty
+function text(value) {
+  return typeof value === 'string' ? value.trim() : '';
+}
+
 // Security response helper injecting security headers
 function sendSecurityResponse(res, status, data) {
   res.setHeader('X-Content-Type-Options', 'nosniff');
@@ -36,7 +80,12 @@ module.exports = async function handler(req, res) {
   }
 
   try {
-    let body = req.body;
+    let body;
+    try {
+      body = req.body; // Vercel parses JSON here and throws if it is broken
+    } catch (err) {
+      return sendSecurityResponse(res, 400, { success: false, error: 'Invalid JSON payload received by server' });
+    }
     if (typeof body === 'string') {
       // DoS check on raw body length (max 30KB)
       if (body.length > 30720) {
@@ -56,15 +105,15 @@ module.exports = async function handler(req, res) {
     }
 
     // Extract fields (supporting both lowercase and capitalized keys from frontend forms)
-    const name = (body.name || body.Name || '').trim();
-    const email = (body.email || body.Email || '').trim();
-    const message = (body.message || body.Message || '').trim();
-    const pkg = (body.package || body.Package || '').trim();
-    const company = (body.company || body.Company || '').trim();
-    const domain = (body.domain || body.Domain || '').trim();
-    const phone = (body.phone || body.Phone || '').trim();
-    const submittedFrom = (body['Submitted from'] || body.submittedFrom || '').trim();
-    const formKind = (body.formKind || body.kind || (pkg ? 'booking' : (message ? 'contact' : 'newsletter'))).toLowerCase();
+    const name = text(body.name || body.Name || '');
+    const email = text(body.email || body.Email || '');
+    const message = text(body.message || body.Message || '');
+    const pkg = text(body.package || body.Package || '');
+    const company = text(body.company || body.Company || '');
+    const domain = text(body.domain || body.Domain || '');
+    const phone = text(body.phone || body.Phone || '');
+    const submittedFrom = text(body['Submitted from'] || body.submittedFrom || '');
+    const formKind = (text(body.formKind || body.kind) || (pkg ? 'booking' : (message ? 'contact' : 'newsletter'))).toLowerCase();
 
     // Payload length boundaries (DoS / memory bloat protection)
     if (name.length > 100) return sendSecurityResponse(res, 400, { success: false, error: 'Name exceeds maximum allowed length of 100 characters.' });
@@ -83,6 +132,16 @@ module.exports = async function handler(req, res) {
     // Strict regex validation on email format
     if (!EMAIL_REGEX.test(email)) {
       return sendSecurityResponse(res, 400, { success: false, error: 'Please provide a valid email address.' });
+    }
+
+    // Checked after validation, so typing mistakes do not use up the limit
+    const waitSeconds = secondsUntilAllowed(clientIp(req));
+    if (waitSeconds > 0) {
+      res.setHeader('Retry-After', String(waitSeconds));
+      return sendSecurityResponse(res, 429, {
+        success: false,
+        error: 'Too many messages sent. Please wait a few minutes and try again.'
+      });
     }
 
     // Dynamic email subject line
@@ -153,37 +212,38 @@ module.exports = async function handler(req, res) {
     const apiKey = process.env.RESEND_API_KEY;
     if (!apiKey) {
       console.error('RESEND_API_KEY environment variable is not set.');
-      return sendSecurityResponse(res, 500, {
-        success: false,
-        error: 'Missing RESEND_API_KEY in environment variables. Please add it to your Vercel project settings.'
-      });
+      return sendSecurityResponse(res, 500, { success: false, error: SEND_FAILED });
     }
 
     // Call Resend REST API via native fetch
-    const resendResponse = await fetch('https://api.resend.com/emails', {
-      method: 'POST',
-      headers: {
-        'Authorization': `Bearer ${apiKey}`,
-        'Content-Type': 'application/json'
-      },
-      body: JSON.stringify({
-        from: 'FazeSoft Inquiries <onboarding@resend.dev>',
-        to: ['fazesoft.2024@gmail.com'],
-        reply_to: email,
-        subject: subject,
-        html: emailHtml
-      })
-    });
+    let resendResponse;
+    try {
+      resendResponse = await fetch('https://api.resend.com/emails', {
+        method: 'POST',
+        signal: AbortSignal.timeout(10000),
+        headers: {
+          'Authorization': `Bearer ${apiKey}`,
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({
+          from: 'FazeSoft Inquiries <onboarding@resend.dev>',
+          to: ['fazesoft.2024@gmail.com'],
+          reply_to: email,
+          subject: subject,
+          html: emailHtml
+        })
+      });
+    } catch (err) {
+      console.error('Could not reach Resend:', err.name, err.message);
+      return sendSecurityResponse(res, 502, { success: false, error: SEND_FAILED });
+    }
 
     const resendJson = await resendResponse.json().catch(() => ({}));
 
     if (!resendResponse.ok) {
       const detailedError = resendJson.message || resendJson.error || ('Resend API responded with status ' + resendResponse.status);
       console.error('Resend API error:', resendResponse.status, detailedError);
-      return sendSecurityResponse(res, resendResponse.status, {
-        success: false,
-        error: `Resend error (${resendResponse.status}): ${detailedError}`
-      });
+      return sendSecurityResponse(res, 502, { success: false, error: SEND_FAILED });
     }
 
     return sendSecurityResponse(res, 200, {
@@ -193,9 +253,6 @@ module.exports = async function handler(req, res) {
     });
   } catch (error) {
     console.error('Unexpected handler error in api/contact:', error);
-    return sendSecurityResponse(res, 500, {
-      success: false,
-      error: error.message || 'An internal server error occurred while processing your request.'
-    });
+    return sendSecurityResponse(res, 500, { success: false, error: SEND_FAILED });
   }
 };

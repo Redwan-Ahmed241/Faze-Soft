@@ -14,7 +14,7 @@
         })();
     </script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="FazeSoft Privacy Policy: Learn how we protect your information, process project inquiries and newsletter subscriptions via FormSubmit, and ensure client confidentiality.">
+    <meta name="description" content="FazeSoft Privacy Policy: Learn how we protect your information, process project inquiries and newsletter subscriptions, and ensure client confidentiality.">
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
 
     <!-- favicon & app icons -->
@@ -91,7 +91,7 @@
       "@id": "https://www.fazesoft.com/privacy-policy#webpage",
       "url": "https://www.fazesoft.com/privacy-policy",
       "name": "Privacy Policy | FazeSoft",
-      "description": "FazeSoft Privacy Policy detailing data handling, FormSubmit intake mechanisms, client confidentiality, and data retention.",
+      "description": "FazeSoft Privacy Policy detailing data handling, website form processing, client confidentiality, and data retention.",
       "publisher": {
         "@id": "https://www.fazesoft.com/#organization"
       }
@@ -342,7 +342,7 @@
                                     <ul class="mil-menu-list mil-up mil-mb-60" style="line-height: 2;">
                                         <li><a href="#section-1" class="mil-dark-soft">1. Introduction &amp; Scope</a></li>
                                         <li><a href="#section-2" class="mil-dark-soft">2. Information We Collect</a></li>
-                                        <li><a href="#section-3" class="mil-dark-soft">3. How Inquiries Are Processed (FormSubmit)</a></li>
+                                        <li><a href="#section-3" class="mil-dark-soft">3. How Inquiries Are Processed</a></li>
                                         <li><a href="#section-4" class="mil-dark-soft">4. Purposes of Data Processing</a></li>
                                         <li><a href="#section-5" class="mil-dark-soft">5. Data Retention &amp; Storage</a></li>
                                         <li><a href="#section-6" class="mil-dark-soft">6. Client Code &amp; Project Confidentiality</a></li>
@@ -365,7 +365,7 @@
                             <div class="col-lg-7">
                                 
                                 <div class="mil-text-lg mil-dark mil-up mil-mb-60">
-                                    <p><strong>Effective Date:</strong> November 4, 2026 &bull; <strong>Version:</strong> 2.0</p>
+                                    <p><strong>Effective Date:</strong> January 1, 2027 &bull; <strong>Version:</strong> 2.0</p>
                                     <p class="mil-mt-15">Welcome to <strong>FazeSoft</strong> ("we", "our", or "us"). We specialize in custom software engineering, AI application development, enterprise web systems, and dedicated digital solutions for businesses globally. This Privacy Policy details how we collect, process, store, and safeguard your personal and business information across our website (<a href="https://www.fazesoft.com" class="mil-accent">fazesoft.com</a>) and client intake systems.</p>
                                 </div>
 
@@ -407,13 +407,14 @@
                                 <div class="mil-divider mil-mb-60"></div>
 
                                 <div id="section-3" class="mil-mb-60">
-                                    <h4 class="mil-up mil-mb-20">3. How Inquiries Are Processed (FormSubmit &amp; Mailto Fallback)</h4>
+                                    <h4 class="mil-up mil-mb-20">3. How Inquiries Are Processed (Email Delivery &amp; Mailto Fallback)</h4>
                                     <p class="mil-up mil-dark-soft mil-mb-20">To maintain zero downtime and ensure client inquiries are never misplaced or dropped, our platform integrates a modern, secure intake pipeline:</p>
                                     
                                     <ul class="mil-up mil-mb-30" style="padding-left: 20px; line-height: 1.8; color: rgba(0,0,0,0.7);">
-                                        <li><strong>Asynchronous JSON Relay:</strong> Inquiries are transmitted via encrypted HTTPS AJAX POST requests to <strong>FormSubmit</strong> (<code>https://formsubmit.co/ajax/fazesoft.2024@gmail.com</code>). FormSubmit acts strictly as an operational transmission relay, packaging the submitted form fields into an encrypted structured email notification delivered immediately to our authorized engineering mailbox.</li>
+                                        <li><strong>Email Delivery:</strong> Inquiries are sent over encrypted HTTPS to our own website server, hosted by Vercel, which passes them to <strong>Resend</strong>, an email delivery service. Resend emails the submitted form fields to our inbox. Resend stores the content of these emails and its delivery logs in the United States for up to 30 days.</li>
                                         <li><strong>Honeypot Spam Elimination:</strong> Every form includes an invisible anti-spam honeypot field (<code>_honey</code>). Submissions triggered by automated scraping bots are silently filtered out prior to transmission.</li>
-                                        <li><strong>Fail-Safe Mailto Fallback:</strong> If the FormSubmit endpoint is temporarily unreachable or blocked by client-side firewall restrictions, our script automatically constructs a pre-formatted <code>mailto:</code> fallback link opening your default mail application directly addressed to <code>fazesoft.2024@gmail.com</code>, ensuring direct point-to-point delivery without third-party transit.</li>
+                                        <li><strong>Rate Limiting:</strong> To prevent abuse, our server uses your IP address to count how many messages you send within 10 minutes. The form keeps this count in temporary memory only and does not add your IP address to the email we receive.</li>
+                                        <li><strong>Fail-Safe Mailto Fallback:</strong> If our form service is temporarily unreachable or blocked by client-side firewall restrictions, our script automatically constructs a pre-formatted <code>mailto:</code> fallback link opening your default mail application directly addressed to <code>fazesoft.2024@gmail.com</code>, ensuring direct point-to-point delivery without third-party transit.</li>
                                     </ul>
 
                                     <blockquote class="mil-up mil-mb-30">
@@ -467,7 +468,7 @@
                                     <p class="mil-up mil-dark-soft mil-mb-20">We employ vetted, industry-leading infrastructure providers to deliver our web platform and services:</p>
                                     <ul class="mil-up mil-mb-30" style="padding-left: 20px; line-height: 1.8; color: rgba(0,0,0,0.7);">
                                         <li><strong>Hosting &amp; Edge Delivery:</strong> Vercel Inc. (global edge network, SSL encryption, security headers).</li>
-                                        <li><strong>Form Ingestion Relay:</strong> FormSubmit (transient submission packaging and email relay).</li>
+                                        <li><strong>Form Email Delivery:</strong> Resend (delivers form submissions to our inbox).</li>
                                         <li><strong>Typography:</strong> Google Fonts (served via Google's edge cache).</li>
                                         <li><strong>Interactive Maps:</strong> Google Maps iframe embed on our Contact page (governed by Google's Privacy Policy).</li>
                                     </ul>
@@ -775,7 +776,7 @@
     <!-- scroll to js -->
     <script src="js/plugins/ScrollTo.min.js"></script>
     <!-- fazesoft js -->
-    <script src="js/main.js?v=20261225d"></script>
+    <script src="js/main.js?v=20270101a"></script>
 
 </body>
 
