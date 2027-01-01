@@ -1272,10 +1272,9 @@ with the message pre-filled, so no enquiry is ever lost.
         }).then(function (res) {
             return res.json().catch(function () { return {}; }).then(function (json) {
                 if (!res.ok || json.success === false || json.success === 'false') {
-                    var errorDetail = json.error || json.message || ('Server returned HTTP ' + res.status + ' (' + (res.statusText || 'Error') + ')');
-                    var err = new Error(errorDetail);
-                    err.status = res.status;
-                    err.responseJson = json;
+                    var err = new Error('Form request failed with HTTP ' + res.status);
+                    // Only these replies are written for visitors: bad input, too long, too many messages
+                    if (json.error && [400, 413, 429].indexOf(res.status) !== -1) err.visitorMessage = json.error;
                     throw err;
                 }
             });
@@ -1298,9 +1297,9 @@ with the message pre-filled, so no enquiry is ever lost.
             if (btnLabel) btnLabel.textContent = kind === 'newsletter' ? originalLabel : 'Sent';
         }).catch(function (err) {
             console.error('[FazeSoft Form Submission Error]', err);
-            var errDetail = (err && err.message) ? '<div class="mil-form-error-detail" style="font-size: 13px; opacity: 0.9; margin-top: 8px; font-family: monospace;">Detail: ' + escapeHtml(err.message) + '</div>' : '';
-            showStatus(form, 'error', 'We couldn\'t send that automatically. <a href="' + mailtoFallback(kind, data) +
-                '">Click here to send it from your email app</a> or write to us at <a href="mailto:' + INBOX + '">' + INBOX + '</a>.' + errDetail);
+            var reason = (err && err.visitorMessage) ? escapeHtml(err.visitorMessage) : 'We couldn\'t send that automatically.';
+            showStatus(form, 'error', reason + ' <a href="' + mailtoFallback(kind, data) +
+                '">Click here to send it from your email app</a> or write to us at <a href="mailto:' + INBOX + '">' + INBOX + '</a>.');
             if (btnLabel) btnLabel.textContent = originalLabel;
         }).then(function () {
             if (btn) {
